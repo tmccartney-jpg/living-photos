@@ -1,7 +1,7 @@
 {
-  "build": 16,
+  "build": 17,
   "bin": "ota/aura_fw.bin",
-  "bytes": 1631952,
-  "sha256": "ce2f1efcf2e3694f60f63516781baada2e5806dd40d3430ddfd880ed91a8ec4e",
-  "source": "e928546d1281de753e46433503ccdc6e45349a45"
+  "bytes": 1633472,
+  "sha256": "b7bb8e90daadc5a3dd4421598e24761023dac45d7e8ef3097ec8ef333a1cd492",
+  "source": "0d9c3608ac2e570cee05729121fd95a29e203ec4"
 }
