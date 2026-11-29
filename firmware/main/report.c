@@ -350,7 +350,10 @@ typedef struct {
     uint32_t dist_n;
     uint16_t dist[DIST_BUCKETS];
     uint32_t near65, near50;                 // seconds someone was within 65 / 50 cm
-    int max_still;                           // longest close-and-still run seen (egg/stare clock)
+    int max_still;                           // longest close-and-still run seen (egg clock)
+    int max_stare_still;                     // fw 17: longest run on the stare's own clock
+    uint32_t ghost;                          // fw 17: seconds the sensor saw someone not yet "real"
+    uint32_t egg_fired0, egg_played0, stare_starts0, stare_would0, arrivals0;   // totals at hour start
     uint32_t peak_max;                       // highest gate energy while someone was there
     int rssi_min, rssi_max;
 } stats_t;
@@ -363,6 +366,11 @@ static void stats_reset(void)
     presence_get(&p);
     memset(&st, 0, sizeof(st));
     st.changes0 = p.changes;
+    egg_status_t e;
+    egg_get_status(&e);
+    st.egg_fired0 = e.egg_fired; st.egg_played0 = e.egg_played;
+    st.stare_starts0 = e.stare_starts; st.stare_would0 = e.stare_would;
+    st.arrivals0 = frame_arrivals();
     st.rssi_min = 0; st.rssi_max = -200;
 }
 
@@ -392,6 +400,8 @@ static void stats_sample(void)
         if (peak > st.peak_max) st.peak_max = peak;
     }
     if (e.still_s > st.max_still) st.max_still = e.still_s;
+    if (e.stare_still_s > st.max_stare_still) st.max_stare_still = e.stare_still_s;
+    if (p.raw_present && !e.real) st.ghost++;
     wifi_status_t w;
     wifi_get_status(&w);
     if (w.state == WIFI_ST_CONNECTED && w.rssi) {
@@ -488,6 +498,15 @@ static char *build_line(int every_min)
     cJSON_AddBoolToObject(eg, "stare_on", e.stare_mode);
     cJSON_AddNumberToObject(eg, "longest_still_s", st.max_still);
     cJSON_AddNumberToObject(eg, "stare_alive_s", st.stare_alive);
+    // fw 17: what actually happened this hour
+    cJSON_AddNumberToObject(eg, "egg_fired", e.egg_fired - st.egg_fired0);
+    cJSON_AddNumberToObject(eg, "egg_played", e.egg_played - st.egg_played0);
+    cJSON_AddNumberToObject(eg, "egg_cooldown_min", e.cooldown_min);
+    cJSON_AddNumberToObject(eg, "longest_stare_still_s", st.max_stare_still);
+    cJSON_AddNumberToObject(eg, "stare_would", e.stare_would - st.stare_would0);
+    cJSON_AddNumberToObject(eg, "stare_starts", e.stare_starts - st.stare_starts0);
+    cJSON_AddNumberToObject(eg, "arrivals", frame_arrivals() - st.arrivals0);
+    cJSON_AddNumberToObject(pr, "ghost_s", st.ghost);
     cJSON_AddNumberToObject(o, "every_min", every_min);
 
     char *s = cJSON_PrintUnformatted(o);

@@ -26,6 +26,10 @@ static egg_status_t eg;
 static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
 static volatile int64_t egg_fired_us;     // 0 = not fired / taken
 static volatile bool stare_on;
+static volatile uint32_t egg_played_n;   // fw 17 counters (since boot)
+static uint32_t egg_fired_n, stare_starts_n, stare_would_n;
+
+void egg_note_played(void) { egg_played_n++; }
 
 bool stare_active(void) { return stare_on; }
 
@@ -139,7 +143,11 @@ static void load(void)
         t.frame_decides = cJSON_IsString(m) && !strcmp(m->valuestring, "frame") && any;
         int away = jint(s, "away_after_s", PRESENCE_AWAY_HOLD_MS / 1000);
         t.away_ms = (uint32_t)(away < 2 ? 2 : away > 600 ? 600 : away) * 1000;
+        int re = jint(s, "real_energy", 0);
+        t.real_energy = (uint32_t)(re < 0 ? 0 : re > 65535 ? 65535 : re);
     }
+    int arr = jint(root, "arrival_s", 0);
+    t.arrival_s = (uint32_t)(arr < 0 ? 0 : arr > 60 ? 60 : arr);
     t.egg_max_cm = 80; t.egg_jitter_cm = 15; t.egg_still_max = 65535; t.egg_hold_s = 30; t.egg_every_h = 24;
     const cJSON *rv = cJSON_GetObjectItemCaseSensitive(root, "reveal");
     t.stare_mode = cJSON_IsString(rv) && !strcmp(rv->valuestring, "stare");
@@ -179,6 +187,10 @@ static void load(void)
         struct stat st;
         if (t.egg_enabled && (!t.egg_clip[0] || stat(t.egg_clip, &st) != 0)) t.egg_enabled = false;  // no clip yet
     }
+    // the stare's own close-and-still (fw 17); missing = the egg's values
+    t.stare_max_cm = jint(root, "stare_max_cm", t.egg_max_cm);
+    t.stare_jitter_cm = jint(root, "stare_jitter_cm", t.egg_jitter_cm);
+    t.stare_still_max = (uint32_t)jint(root, "stare_still_max", (int)t.egg_still_max);
     cJSON_Delete(root);
 
     tuning_t old;
@@ -193,6 +205,8 @@ static void load(void)
                  t.awake_from_min / 60, t.awake_from_min % 60, t.awake_to_min / 60, t.awake_to_min % 60, t.awake_days);
     if (old.egg_enabled != t.egg_enabled)
         ESP_LOGI(TAG, "easter egg %s", t.egg_enabled ? "armed" : "off");
+    if (old.real_energy != t.real_energy || old.arrival_s != t.arrival_s)
+        ESP_LOGI(TAG, "ghost filter %lu, arrival motion %lu s", (unsigned long)t.real_energy, (unsigned long)t.arrival_s);
     portENTER_CRITICAL(&lock);
     tu = t;
     portEXIT_CRITICAL(&lock);
@@ -210,8 +224,10 @@ static void tuning_task(void *arg)
     enum { RING = 25 };                   // 5 s of distance samples at 200 ms
     int ring[RING] = {0}, ri = 0, filled = 0;
     int64_t last_load = -60000000, still_since = 0, last_fire = 0, last_log = 0, gone_since = 0;
-    int64_t seen_us = 0, last_bl = 0;
+    int64_t seen_us = 0, last_bl = 0, stare_since = 0;
     bool egg_done = false;                // egg already fired during this still period
+    bool stare_counted = false;           // this stare-still run already counted
+    bool real = false;                    // a real person seen during this visit (fw 17)
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(200));
@@ -225,8 +241,16 @@ static void tuning_task(void *arg)
         presence_t p;
         presence_get(&p);
 
+        uint32_t peak = 0;
+        for (int g = 0; g < HMMD_GATES; g++) if (s.energy[g] > peak) peak = s.energy[g];
+
+        // ghost filter (fw 17): a visit only counts once a real person has shown real_energy
+        if (!t.real_energy) real = p.present || p.raw_present;
+        else if (p.raw_present && peak >= t.real_energy) real = true;
+        else if (!p.present && !p.raw_present) real = false;
+
         // quiet hours: dark outside office hours unless someone was seen recently or a menu is open
-        if (p.present || p.raw_present) seen_us = now;
+        if (real) seen_us = now;
         bool want_dark = t.quiet_on && !office_hours(&t) && !frame_overlay_open() &&
                          !(seen_us && now - seen_us < (int64_t)t.linger_s * 1000000);
         if (want_dark != dark) {
@@ -239,8 +263,6 @@ static void tuning_task(void *arg)
             last_bl = now;
         }
 
-        uint32_t peak = 0;
-        for (int g = 0; g < HMMD_GATES; g++) if (s.energy[g] > peak) peak = s.energy[g];
         int dist = s.distance_cm;
         ring[ri] = dist; ri = (ri + 1) % RING; if (filled < RING) filled++;
         int lo = 100000, hi = 0;
@@ -248,7 +270,7 @@ static void tuning_task(void *arg)
         int range = filled ? hi - lo : 0;
 
         bool watching = t.egg_enabled || t.stare_mode;
-        bool close_still = watching && p.sensor_ok && p.raw_present && dist > 0 &&
+        bool close_still = watching && real && p.sensor_ok && p.raw_present && dist > 0 &&
                            dist <= t.egg_max_cm && filled == RING && range <= t.egg_jitter_cm &&
                            peak <= t.egg_still_max;
         if (close_still) { if (!still_since) still_since = now; }
@@ -261,15 +283,26 @@ static void tuning_task(void *arg)
             last_fire = now;
             egg_done = true;
             egg_fired_us = now;
+            egg_fired_n++;
             ESP_LOGI(TAG, "easter egg fired (dist %d cm, range %d cm, peak %lu)", dist, range, (unsigned long)peak);
         }
 
         // stare: a long still look brings the scene to life; it goes back to sleep once the viewer
         // has stepped back past stare_far_cm (or left) for stare_grace_s
+        // fw 17: the stare has its own clock, which also runs while reveal is hidden so the
+        // report can say how often it would have fired
+        bool stare_still = real && p.sensor_ok && p.raw_present && dist > 0 && dist <= t.stare_max_cm &&
+                           filled == RING && range <= t.stare_jitter_cm && peak <= t.stare_still_max;
+        if (stare_still) { if (!stare_since) stare_since = now; }
+        else { stare_since = 0; stare_counted = false; }
+        int stare_still_s = stare_since ? (int)((now - stare_since) / 1000000) : 0;
+        if (stare_still_s >= (int)t.stare_s && !stare_counted) { stare_counted = true; stare_would_n++; }
+
         if (!t.stare_mode) {
             stare_on = false;
-        } else if (!stare_on && close_still && still_s >= (int)t.stare_s) {
+        } else if (!stare_on && stare_still && stare_still_s >= (int)t.stare_s) {
             stare_on = true;
+            stare_starts_n++;
             gone_since = 0;
             ESP_LOGI(TAG, "stare: scene comes alive");
         } else if (stare_on) {
@@ -300,6 +333,12 @@ static void tuning_task(void *arg)
         eg.stare_mode = t.stare_mode;
         eg.stare_active = stare_on;
         eg.stare_need_s = (int)t.stare_s;
+        eg.stare_still_s = stare_still_s;
+        eg.real = real;
+        eg.egg_fired = egg_fired_n;
+        eg.egg_played = egg_played_n;
+        eg.stare_starts = stare_starts_n;
+        eg.stare_would = stare_would_n;
         portEXIT_CRITICAL(&lock);
     }
 }

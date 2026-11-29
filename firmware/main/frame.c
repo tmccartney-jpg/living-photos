@@ -760,12 +760,17 @@ static void play_intro(const char *path)
 static volatile int64_t hb_us;      // frame task heartbeat (OTA health check)
 int64_t frame_heartbeat_us(void) { return hb_us; }
 
+// fw 17 arrival motion: when someone arrives the scene keeps moving for state.json "arrival_s"
+static volatile uint32_t arrivals_n;
+uint32_t frame_arrivals(void) { return arrivals_n; }
+
 // Easter egg: play `path` once from start to end over the current scene (caption hidden).
 static void play_egg(const scene_t *sc, const char *path)
 {
     clip_t e;
     if (!clip_open(&e, path)) { ESP_LOGW(TAG, "easter egg clip %s missing", path); return; }
     ESP_LOGI(TAG, "easter egg: playing %s", path);
+    egg_note_played();
     set_in_use(sc->clip, sc->still, path);
     caption_show(NULL, NULL);
     TickType_t period = pdMS_TO_TICKS(1000 / e.fps), wake = xTaskGetTickCount();
@@ -801,6 +806,8 @@ static void play_scene(const scene_t *sc)
     TickType_t wake = xTaskGetTickCount();
     int64_t t0 = esp_timer_get_time();
     uint32_t frames = 0;
+    static bool was_present = true;       // static: an arrival survives a scene change
+    static int64_t arrive_us;
 
     while (1) {
         hb_us = esp_timer_get_time();
@@ -815,6 +822,18 @@ static void play_scene(const scene_t *sc)
         if (!diag_open) {
             presence_t p;
             presence_get(&p);
+            int64_t tnow = esp_timer_get_time();
+            if (p.present && !was_present) {
+                tuning_t tu;
+                tuning_get(&tu);
+                if (tu.arrival_s && scene_motion_on() && !quiet_dark()) {
+                    arrive_us = tnow + (int64_t)tu.arrival_s * 1000000;
+                    arrivals_n++;
+                    ESP_LOGI(TAG, "arrival: moving %lu s more", (unsigned long)tu.arrival_s);
+                }
+            }
+            was_present = p.present;
+            if (p.present && arrive_us && tnow < arrive_us) p.present = false;  // arrival: keep moving
             if (!scene_motion_on()) p.present = true; // motion switched off: behave as if watched
             else if (stare_active()) p.present = false; // reveal "stare": someone stared it to life
             if (preview_secs) p.present = false;      // preview: always moving
