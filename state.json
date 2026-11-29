@@ -28,10 +28,15 @@
       300,
       300
     ],
-    "away_after_s": 10
+    "away_after_s": 10,
+    "real_energy": 30000
   },
   "reveal": "hidden",
-  "stare_s": 30,
+  "stare_s": 45,
+  "stare_max_cm": 40,
+  "stare_jitter_cm": 15,
+  "stare_still_max": 12000,
+  "arrival_s": 5,
   "easter_egg": {
     "enabled": true,
     "max_cm": 40,

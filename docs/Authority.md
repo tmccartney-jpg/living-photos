@@ -15,7 +15,7 @@
 
 ## Locked Behaviors
 
-- Motion only occurs when presence is not detected nearby (mmWave near/far gate)
+- Motion only occurs when presence is not detected nearby (mmWave near/far gate), except the `arrival_s` seconds right after someone arrives (fw 17), a stare (`reveal: "stare"`) and the easter egg
 - GitHub manifest is authoritative when reachable
 - Local fallback (cached manifest + video) used only when offline — never a visible error state
 - Wi-Fi setup on the touchscreen (network list + keyboard), entered only at first boot (no saved network) or when the saved network has been missing for 1 hour; opened automatically it stays up until a network connects (a missed 5-minute window had cost an hour at Kevin's); "Not now" hides it for 1 h and it keeps returning hourly; opened by hand from diagnostics it closes after 5 min untouched; closes itself if the saved network returns
@@ -59,6 +59,7 @@ To modify a locked behavior or reference fact:
 - 2026-10-11: Added to the motion-unlock rule (Tony's decision) — captions appear instantly, with no fade or slide-in, until `intro_motion` is set to `true`, so nothing reveals that the frame moves; the caption fade comes back with the same switch. Re-locked.
 - 2026-10-11: Added `scene_motion` to `state.json` (Tony's decision) — scenes hold still until it is set to `true`, so the frame passes as an ordinary photo for the first week; flipped on GitHub, it reaches the frame with the next sync (no firmware update). Firmware build 7. Re-locked.
 - 2026-11-11: Turned on `intro_motion` and the easter egg (Tony's decision), egg `max_cm` 50 → 40. Reports showed Kevin sits ~35 cm away (p10/median 35–55 cm) and inside 50 cm for a third to two-thirds of each hour, so 40 cm fires on a lean-in, not normal work. `reveal` stays hidden until the egg is caught.
+- 2026-11-29: Unlocked "motion only while nobody is near" (Tony's decision) — fw 17 lets the scene keep moving `arrival_s` (5 s) after someone arrives, so Kevin notices the motion, then it freezes. Also in fw 17: report counts for the egg and the stare (the stare has its own, tighter close-and-still clock, counted even while hidden), and a ghost filter (`sensor.real_energy` 30,000) after reports showed faint static readings at 35/105/315 cm waking the screen overnight while Kevin was away (Nov 20–29). Reports also showed the egg clock (40 cm) reached 30 s on several workdays, so the egg has likely already played. Re-locked.
 - 2026-11-11: Revised open item 8 (Tony's decision) — ambient bursts every 60–90 min (was 10–30); after the reveal the daily scene change waits for Kevin's arrival within ~40–45 cm, with the intro played on arrival.
 
 ---

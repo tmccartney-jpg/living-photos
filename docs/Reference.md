@@ -97,6 +97,9 @@ Praise Kier lives in its own repo (`praise-kier-display`) and is not part of thi
 - `state.json` → `scene_motion`: `false` (or missing) = every scene holds still regardless of presence; `true` = scenes move while nobody is near. Flipped manually.
 - `state.json` → `sensor` (firmware build 8+): `mode` `"sensor"` = the sensor's own present/absent (default) or `"frame"` = the frame compares each gate's energy with `trigger` (to start counting) and `hold` (to keep counting), gates 0..`max_gate` (0.7 m each); `away_after_s` = clear time before scenes move. The values in the file are the sensor's own settings read back on Oct 10, so switching to `"frame"` starts from the same behaviour. Re-read every 30 s after a sync.
 - `state.json` → `reveal` (build 9+): `"hidden"` (default) = scenes move only while nobody is near; `"stare"` = the same, plus someone standing close and still for `stare_s` seconds (default 15) brings the current scene to life while they watch, until they have walked away for 3 s. "Close and still" uses the `easter_egg` distance/jitter/energy limits. Needs `scene_motion` on. Flipped manually once the secret is out.
+- `state.json` → `stare_max_cm` / `stare_jitter_cm` / `stare_still_max` (fw 17): the stare's own "close and still", separate from the egg's (missing = the egg's values). The stare clock also runs while `reveal` is hidden; the hourly report counts `stare_would` (times it reached `stare_s`) so the stare can be tuned before it is ever turned on.
+- `state.json` → `arrival_s` (fw 17): when someone arrives, the scene keeps moving this many seconds, then freezes. `0` or missing = freeze at once. Not during quiet hours or with `scene_motion` off.
+- `state.json` → `sensor.real_energy` (fw 17): ghost filter. A visit only counts once some gate shows at least this energy (a person walking in reaches ~65,000; the overnight ghost readings stay under ~17,000). Until then the visit can't light the screen in quiet hours or run the egg/stare clocks. `0` or missing = off. Reports show `presence.ghost_s` (seconds seen but not yet real).
 - `state.json` → `easter_egg` (build 8+): fires when someone stays within `max_cm`, with their distance varying less than `jitter_cm` over 5 s and no gate energy above `still_max`, for `hold_s` seconds; at most once per `every_h` hours; plays `clip` once over the scene, only while `scene_motion` is on. Off (`enabled: false`) until the clip exists. While enabled, the log prints an `egg:` line each second someone is near, for tuning.
 
 ---
@@ -201,3 +204,8 @@ Diagnostics / Wi-Fi setup always keep it lit.
 - Times are US Eastern; `days` 0 = Sunday … 6 = Saturday. A window like 22:00–06:00 works across midnight.
 - `enabled: false` (or no block) = always lit, as before. Changes reach the frame within ~30 s of a sync.
 - Health reports include `dark_pct` (share of the hour the screen was dark).
+- fw 17: only a real visit (see `sensor.real_energy`) wakes the screen; faint static ghost readings no longer do.
+
+## Health report fields added in fw 17
+
+`stare_egg`: `egg_fired` / `egg_played` (this hour; played = the clip actually ran over the scene), `egg_cooldown_min`, `longest_stare_still_s`, `stare_would`, `stare_starts`, `arrivals` (arrival-motion runs). `presence.ghost_s`.
