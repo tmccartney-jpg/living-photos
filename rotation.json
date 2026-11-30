@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_016",
+    "id": "twz_016",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/fortune_machine_016.mp4",
+    "still": "twilight-zone/stills/fortune_machine_016.jpg",
+    "presence": "rest",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_016.lpv",
+      "still": "twilight-zone/device/twz_016.jpg"
+    },
+    "caption": "A penny a question. Don's still paying.",
+    "caption_index": 1,
+    "episode_tag": "nick_of_time",
+    "episode": {
+      "title": "Nick of Time",
+      "season": 2,
+      "number": 7,
+      "year": 1960
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_018",
     "id": "twz_018",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_007",
-    "id": "twz_007",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/07_peaksville_parlor_v4_static_clown.mp4",
-    "still": "twilight-zone/stills/07_peaksville_parlor_v2.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_007.lpv",
-      "still": "twilight-zone/device/twz_007.jpg"
-    },
-    "caption": "Don't think anything bad about the cornfield.",
-    "caption_index": 1,
-    "episode_tag": "its_a_good_life",
-    "episode": {
-      "title": "It's a Good Life",
-      "season": 3,
-      "number": 8,
-      "year": 1961
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_016",
       "twilight-zone/twz_014",
       "twilight-zone/twz_027",
       "twilight-zone/twz_017",
@@ -82,6 +81,7 @@
       "twilight-zone/twz_005",
       "twilight-zone/twz_001",
       "twilight-zone/twz_003",
+      "twilight-zone/twz_030",
       "twilight-zone/twz_026",
       "twilight-zone/twz_006",
       "twilight-zone/twz_004",
@@ -89,7 +89,7 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_018"
+    "twilight-zone": "twilight-zone/twz_016"
   },
   "spread": {},
   "history": [
@@ -346,6 +346,11 @@
     {
       "date": "2026-11-29",
       "key": "twilight-zone/twz_018",
+      "caption_index": 1
+    },
+    {
+      "date": "2026-11-30",
+      "key": "twilight-zone/twz_016",
       "caption_index": 1
     }
   ]
