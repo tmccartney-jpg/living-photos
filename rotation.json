@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_019",
+    "id": "twz_019",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/19_maple_street_lightsout_once.mp4",
+    "still": "twilight-zone/stills/maple_street_019.jpg",
+    "presence": "rest",
+    "motion": "once",
+    "device": {
+      "clip": "twilight-zone/device/twz_019.lpv",
+      "still": "twilight-zone/device/twz_019.jpg"
+    },
+    "caption": "Only Les Goodman's car started by itself.",
+    "caption_index": 2,
+    "episode_tag": "the_monsters_are_due_on_maple_street",
+    "episode": {
+      "title": "The Monsters Are Due on Maple Street",
+      "season": 1,
+      "number": 22,
+      "year": 1960
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_017",
     "id": "twz_017",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_027",
-    "id": "twz_027",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/27_pool_hall_v2_smoke_loop.mp4",
-    "still": "twilight-zone/stills/pool_hall_027.jpg",
-    "presence": "rest",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_027.lpv",
-      "still": "twilight-zone/device/twz_027.jpg"
-    },
-    "caption": "Jesse Cardiff wanted to beat Fats Brown. Careful what you win.",
-    "caption_index": 1,
-    "episode_tag": "a_game_of_pool",
-    "episode": {
-      "title": "A Game of Pool",
-      "season": 3,
-      "number": 5,
-      "year": 1961
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_019",
       "twilight-zone/twz_025",
       "twilight-zone/twz_023",
       "twilight-zone/twz_005",
@@ -82,6 +81,7 @@
       "twilight-zone/twz_020",
       "twilight-zone/twz_008",
       "twilight-zone/twz_026",
+      "twilight-zone/twz_024",
       "twilight-zone/twz_011",
       "twilight-zone/twz_006",
       "twilight-zone/twz_004",
@@ -89,7 +89,7 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_017"
+    "twilight-zone": "twilight-zone/twz_019"
   },
   "spread": {},
   "history": [
@@ -366,6 +366,11 @@
     {
       "date": "2026-12-03",
       "key": "twilight-zone/twz_017",
+      "caption_index": 2
+    },
+    {
+      "date": "2026-12-04",
+      "key": "twilight-zone/twz_019",
       "caption_index": 2
     }
   ]
