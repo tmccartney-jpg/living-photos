@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_023",
+    "id": "twz_023",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/23_park_carousel_v4_loop.mp4",
+    "still": "twilight-zone/stills/park_carousel_023.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_023.lpv",
+      "still": "twilight-zone/device/twz_023.jpg"
+    },
+    "caption": "Martin walked home to Homewood. It was 1934 again.",
+    "caption_index": 1,
+    "episode_tag": "walking_distance",
+    "episode": {
+      "title": "Walking Distance",
+      "season": 1,
+      "number": 5,
+      "year": 1959
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_025",
     "id": "twz_025",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_019",
-    "id": "twz_019",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/19_maple_street_lightsout_once.mp4",
-    "still": "twilight-zone/stills/maple_street_019.jpg",
-    "presence": "rest",
-    "motion": "once",
-    "device": {
-      "clip": "twilight-zone/device/twz_019.lpv",
-      "still": "twilight-zone/device/twz_019.jpg"
-    },
-    "caption": "Only Les Goodman's car started by itself.",
-    "caption_index": 2,
-    "episode_tag": "the_monsters_are_due_on_maple_street",
-    "episode": {
-      "title": "The Monsters Are Due on Maple Street",
-      "season": 1,
-      "number": 22,
-      "year": 1960
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_023",
       "twilight-zone/twz_005",
       "twilight-zone/twz_001",
       "twilight-zone/twz_003",
@@ -84,12 +83,13 @@
       "twilight-zone/twz_011",
       "twilight-zone/twz_015",
       "twilight-zone/twz_006",
+      "twilight-zone/twz_002",
       "twilight-zone/twz_004",
       "twilight-zone/twz_021"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_025"
+    "twilight-zone": "twilight-zone/twz_023"
   },
   "spread": {},
   "history": [
@@ -376,6 +376,11 @@
     {
       "date": "2026-12-05",
       "key": "twilight-zone/twz_025",
+      "caption_index": 1
+    },
+    {
+      "date": "2026-12-06",
+      "key": "twilight-zone/twz_023",
       "caption_index": 1
     }
   ]
