@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_005",
+    "id": "twz_005",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/05_hitch_hiker_road_v2_loop.mp4",
+    "still": "twilight-zone/stills/05_hitch_hiker_road_v2.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_005.lpv",
+      "still": "twilight-zone/device/twz_005.jpg"
+    },
+    "caption": "He's always just ahead, thumb out, waiting for her.",
+    "caption_index": 1,
+    "episode_tag": "the_hitch_hiker",
+    "episode": {
+      "title": "The Hitch-Hiker",
+      "season": 1,
+      "number": 16,
+      "year": 1960
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_023",
     "id": "twz_023",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_025",
-    "id": "twz_025",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/25_kick_the_can_loop.mp4",
-    "still": "twilight-zone/stills/kick_the_can_025.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_025.lpv",
-      "still": "twilight-zone/device/twz_025.jpg"
-    },
-    "caption": "Charles says kick the can keeps you young. He might be right.",
-    "caption_index": 1,
-    "episode_tag": "kick_the_can",
-    "episode": {
-      "title": "Kick the Can",
-      "season": 3,
-      "number": 21,
-      "year": 1962
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,13 +72,13 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_005",
       "twilight-zone/twz_001",
       "twilight-zone/twz_003",
       "twilight-zone/twz_030",
       "twilight-zone/twz_020",
       "twilight-zone/twz_008",
       "twilight-zone/twz_026",
+      "twilight-zone/twz_022",
       "twilight-zone/twz_024",
       "twilight-zone/twz_011",
       "twilight-zone/twz_015",
@@ -89,7 +89,7 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_023"
+    "twilight-zone": "twilight-zone/twz_005"
   },
   "spread": {},
   "history": [
@@ -381,6 +381,11 @@
     {
       "date": "2026-12-06",
       "key": "twilight-zone/twz_023",
+      "caption_index": 1
+    },
+    {
+      "date": "2026-12-07",
+      "key": "twilight-zone/twz_005",
       "caption_index": 1
     }
   ]
