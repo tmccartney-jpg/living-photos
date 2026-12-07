@@ -10,6 +10,7 @@
 #include "freertos/idf_additions.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "esp_random.h"
 #include "esp_heap_caps.h"
 #include "esp_lv_adapter.h"
 #include "lvgl.h"
@@ -434,6 +435,23 @@ static void handle_preview(void)
     }
 }
 
+// fw 18 ambient motion: the day's new scene waits for someone to come close
+static bool scene_motion_on(void);
+static char released_date[12];        // rotation date whose scene an arrival has released
+static volatile bool holding;         // waiting for the arrival (status line shows "wait")
+static volatile bool burst_on_start;  // play one burst as soon as the released scene is up
+static volatile uint32_t bursts_n;
+uint32_t frame_bursts(void) { return bursts_n; }
+
+static bool someone_close(int cm)
+{
+    presence_t p;
+    presence_get(&p);
+    egg_status_t e;
+    egg_get_status(&e);
+    return p.raw_present && e.real && e.dist_cm > 0 && e.dist_cm <= cm;
+}
+
 // Which scene should be on screen now.
 static const scene_t *pick(bool *before_change)
 {
@@ -450,9 +468,26 @@ static const scene_t *pick(bool *before_change)
         int cmp = strcmp(today, rot.date);
         if (cmp < 0 || (cmp == 0 && tm.tm_hour * 60 + tm.tm_min < rot.change_min)) {
             if (before_change) *before_change = true;
+            holding = false;
             return &rot.prev;
         }
+        // fw 18: past change_at, the new scene waits until someone comes within arrival_cm
+        tuning_t tu;
+        tuning_get(&tu);
+        if (tu.ambient_on && tu.daily_on_arrival && scene_motion_on() && strcmp(released_date, rot.date)) {
+            if (!quiet_dark() && someone_close(tu.arrival_cm)) {
+                snprintf(released_date, sizeof(released_date), "%s", rot.date);
+                burst_on_start = true;
+                holding = false;
+                ESP_LOGI(TAG, "arrival within %d cm: today's scene (%s) comes up", tu.arrival_cm, rot.today.key);
+            } else {
+                if (before_change) *before_change = true;
+                holding = true;
+                return &rot.prev;
+            }
+        }
     }
+    holding = false;
     return &rot.today;
 }
 
@@ -465,7 +500,8 @@ static void clock_line(char *buf, size_t len)
     }
     char t[32];
     strftime(t, sizeof(t), "%a %H:%M %Z", &tm);
-    snprintf(buf, len, "%s  rot %s @%s", t, rot.ok ? rot.date : "-", rot.ok ? rot.change_at : "-");
+    snprintf(buf, len, "%s  rot %s @%s%s", t, rot.ok ? rot.date : "-", rot.ok ? rot.change_at : "-",
+             holding ? " wait" : "");
 }
 
 // ---------------------------------------------------------------- drawing
@@ -808,6 +844,19 @@ static void play_scene(const scene_t *sc)
     uint32_t frames = 0;
     static bool was_present = true;       // static: an arrival survives a scene change
     static int64_t arrive_us;
+    static int64_t next_burst_us;         // fw 18: next ambient burst
+    uint32_t burst_left = 0;              // frames still to play in this burst
+    tuning_t tu;
+    tuning_get(&tu);
+    if (burst_on_start) {
+        burst_on_start = false;
+        if (is_clip && tu.ambient_on) {
+            burst_left = clip.nframes;
+            bursts_n++;
+            next_burst_us = esp_timer_get_time() + (int64_t)tu.burst_min_s * 1000000;
+            ESP_LOGI(TAG, "burst: arrival, %lu frames", (unsigned long)burst_left);
+        }
+    }
 
     while (1) {
         hb_us = esp_timer_get_time();
@@ -837,6 +886,24 @@ static void play_scene(const scene_t *sc)
             if (!scene_motion_on()) p.present = true; // motion switched off: behave as if watched
             else if (stare_active()) p.present = false; // reveal "stare": someone stared it to life
             if (preview_secs) p.present = false;      // preview: always moving
+            // fw 18 ambient bursts: every burst_min..burst_max minutes the scene plays 1..burst_plays times
+            if (tu.ambient_on && is_clip && scene_motion_on() && !preview_secs && test_idx < 0 && !quiet_dark()) {
+                if (!next_burst_us) {
+                    uint32_t span = tu.burst_max_s - tu.burst_min_s;
+                    next_burst_us = tnow + ((int64_t)tu.burst_min_s + (span ? esp_random() % (span + 1) : 0)) * 1000000;
+                }
+                if (!burst_left && tnow >= next_burst_us) {
+                    int plays = 1 + (int)(esp_random() % (uint32_t)tu.burst_plays);
+                    burst_left = clip.nframes * (uint32_t)plays;
+                    bursts_n++;
+                    uint32_t span = tu.burst_max_s - tu.burst_min_s;
+                    next_burst_us = tnow + ((int64_t)tu.burst_min_s + (span ? esp_random() % (span + 1) : 0)) * 1000000;
+                    ESP_LOGI(TAG, "burst: %d play(s), next in %lld min", plays, (next_burst_us - tnow) / 60000000);
+                }
+            } else {
+                burst_left = 0;
+            }
+            if (burst_left) p.present = false;        // burst: moving, then freezes where it stops
             if (quiet_dark()) p.present = true;       // quiet hours: screen dark, nothing to play
             if (is_clip) {
                 if (!p.present) {
@@ -844,6 +911,7 @@ static void play_scene(const scene_t *sc)
                     if (sc->once && clip.frame >= clip.nframes) {
                         // played through once: hold the last frame for the rest of the day
                     } else if (clip_next(&clip)) { have_frame = true; frames++; }
+                    if (burst_left) burst_left--;
                 } else if (sc->rest) {
                     if (!at_rest) {   // lights off: frame 0
                         clip_rewind(&clip);
@@ -869,8 +937,10 @@ static void play_scene(const scene_t *sc)
             } else {
                 snprintf(l1, sizeof(l1), "%s  still%s%s", sc->id, still_ok ? "" : "  MISSING", test);
             }
+            if (burst_left) strncat(l1, "  BURST", sizeof(l1) - strlen(l1) - 1);
             clock_line(l2, sizeof(l2));
             set_status(l1, l2);
+            tuning_get(&tu);
             t0 = now;
             frames = 0;
             static int64_t last_mem_us;

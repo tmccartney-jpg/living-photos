@@ -25,6 +25,13 @@
 //   "stare_still_max": 12000,       ... no gate energy above this. Missing = the egg's values.
 //                                   The stare clock also runs while reveal is "hidden" and the
 //                                   report counts how often it would have fired (stare_would).
+//   "ambient": {                    (fw 18) living painting, once the secret is out
+//     "enabled": true,
+//     "burst_min": 60, "burst_max": 90,  a burst every 60-90 min at random while someone's there
+//     "burst_plays": 2,             each burst plays the clip 1..2 times, then freezes where it stopped
+//     "daily_on_arrival": true,     the day's new scene waits (after change_at) until someone comes
+//     "arrival_cm": 45              within arrival_cm; then intro, new scene, one burst, freeze
+//   },
 //   "arrival_s": 5,                 (fw 17) when someone arrives the scene keeps moving this long,
 //                                   then freezes (0 / missing = freeze at once, as before)
 //   "quiet": {                      (fw 15) screen dark outside office hours, wakes when someone is seen
@@ -57,6 +64,9 @@ typedef struct {
     uint32_t away_ms;
     uint32_t real_energy;             // fw 17 ghost filter (0 = off)
     uint32_t arrival_s;               // fw 17 motion after arrival
+    bool ambient_on, daily_on_arrival; // fw 18 ambient motion
+    uint32_t burst_min_s, burst_max_s;
+    int burst_plays, arrival_cm;
 
     bool egg_enabled;
     int egg_max_cm, egg_jitter_cm;

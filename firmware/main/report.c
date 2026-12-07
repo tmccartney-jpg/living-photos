@@ -353,7 +353,7 @@ typedef struct {
     int max_still;                           // longest close-and-still run seen (egg clock)
     int max_stare_still;                     // fw 17: longest run on the stare's own clock
     uint32_t ghost;                          // fw 17: seconds the sensor saw someone not yet "real"
-    uint32_t egg_fired0, egg_played0, stare_starts0, stare_would0, arrivals0;   // totals at hour start
+    uint32_t egg_fired0, egg_played0, stare_starts0, stare_would0, arrivals0, bursts0;   // totals at hour start
     uint32_t peak_max;                       // highest gate energy while someone was there
     int rssi_min, rssi_max;
 } stats_t;
@@ -371,6 +371,7 @@ static void stats_reset(void)
     st.egg_fired0 = e.egg_fired; st.egg_played0 = e.egg_played;
     st.stare_starts0 = e.stare_starts; st.stare_would0 = e.stare_would;
     st.arrivals0 = frame_arrivals();
+    st.bursts0 = frame_bursts();
     st.rssi_min = 0; st.rssi_max = -200;
 }
 
@@ -506,6 +507,7 @@ static char *build_line(int every_min)
     cJSON_AddNumberToObject(eg, "stare_would", e.stare_would - st.stare_would0);
     cJSON_AddNumberToObject(eg, "stare_starts", e.stare_starts - st.stare_starts0);
     cJSON_AddNumberToObject(eg, "arrivals", frame_arrivals() - st.arrivals0);
+    cJSON_AddNumberToObject(eg, "bursts", frame_bursts() - st.bursts0);
     cJSON_AddNumberToObject(pr, "ghost_s", st.ghost);
     cJSON_AddNumberToObject(o, "every_min", every_min);
 

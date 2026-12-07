@@ -146,6 +146,24 @@ static void load(void)
         int re = jint(s, "real_energy", 0);
         t.real_energy = (uint32_t)(re < 0 ? 0 : re > 65535 ? 65535 : re);
     }
+    const cJSON *am = cJSON_GetObjectItemCaseSensitive(root, "ambient");
+    if (cJSON_IsObject(am)) {
+        t.ambient_on = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(am, "enabled"));
+        t.daily_on_arrival = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(am, "daily_on_arrival"));
+        int bmin = jint(am, "burst_min", 60), bmax = jint(am, "burst_max", 90);
+        if (bmin < 1) bmin = 1;
+        if (bmin > 1440) bmin = 1440;
+        if (bmax < bmin) bmax = bmin;
+        if (bmax > 1440) bmax = 1440;
+        t.burst_min_s = (uint32_t)bmin * 60;
+        t.burst_max_s = (uint32_t)bmax * 60;
+        t.burst_plays = jint(am, "burst_plays", 2);
+        if (t.burst_plays < 1) t.burst_plays = 1;
+        if (t.burst_plays > 5) t.burst_plays = 5;
+        t.arrival_cm = jint(am, "arrival_cm", 45);
+        if (t.arrival_cm < 20) t.arrival_cm = 20;
+        if (t.arrival_cm > 400) t.arrival_cm = 400;
+    }
     int arr = jint(root, "arrival_s", 0);
     t.arrival_s = (uint32_t)(arr < 0 ? 0 : arr > 60 ? 60 : arr);
     t.egg_max_cm = 80; t.egg_jitter_cm = 15; t.egg_still_max = 65535; t.egg_hold_s = 30; t.egg_every_h = 24;
@@ -205,6 +223,11 @@ static void load(void)
                  t.awake_from_min / 60, t.awake_from_min % 60, t.awake_to_min / 60, t.awake_to_min % 60, t.awake_days);
     if (old.egg_enabled != t.egg_enabled)
         ESP_LOGI(TAG, "easter egg %s", t.egg_enabled ? "armed" : "off");
+    if (old.ambient_on != t.ambient_on || old.daily_on_arrival != t.daily_on_arrival ||
+        old.burst_min_s != t.burst_min_s || old.burst_max_s != t.burst_max_s || old.arrival_cm != t.arrival_cm)
+        ESP_LOGI(TAG, "ambient %s: bursts every %lu-%lu min x%d, daily change %s (%d cm)", t.ambient_on ? "on" : "off",
+                 (unsigned long)(t.burst_min_s / 60), (unsigned long)(t.burst_max_s / 60), t.burst_plays,
+                 t.daily_on_arrival ? "on arrival" : "at change_at", t.arrival_cm);
     if (old.real_energy != t.real_energy || old.arrival_s != t.arrival_s)
         ESP_LOGI(TAG, "ghost filter %lu, arrival motion %lu s", (unsigned long)t.real_energy, (unsigned long)t.arrival_s);
     portENTER_CRITICAL(&lock);
