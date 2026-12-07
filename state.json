@@ -31,8 +31,9 @@
     "away_after_s": 10,
     "real_energy": 30000
   },
-  "reveal": "hidden",
+  "reveal": "stare",
   "stare_s": 45,
+  "stare_far_cm": 45,
   "stare_max_cm": 40,
   "stare_jitter_cm": 15,
   "stare_still_max": 12000,
