@@ -38,6 +38,14 @@
   "stare_jitter_cm": 15,
   "stare_still_max": 12000,
   "arrival_s": 5,
+  "ambient": {
+    "enabled": true,
+    "burst_min": 60,
+    "burst_max": 90,
+    "burst_plays": 2,
+    "daily_on_arrival": true,
+    "arrival_cm": 45
+  },
   "easter_egg": {
     "enabled": true,
     "max_cm": 40,
