@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_sp18",
+    "id": "twz_sp18",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/sp18_rich_loop.mp4",
+    "still": "twilight-zone/stills/sp18_rich.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_sp18.lpv",
+      "still": "twilight-zone/device/twz_sp18.jpg"
+    },
+    "caption": "Every shipment lands on time. Even Rich's birthday.",
+    "caption_index": 0,
+    "episode_tag": "the_odyssey_of_flight_33",
+    "episode": {
+      "title": "The Odyssey of Flight 33",
+      "season": 2,
+      "number": 18,
+      "year": 1961
+    },
+    "special": "Rich DiOrio's birthday"
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_001",
     "id": "twz_001",
     "theme": "twilight-zone",
@@ -21,36 +51,6 @@
       "title": "Mirror Image",
       "season": 1,
       "number": 21,
-      "year": 1960
-    },
-    "special": null
-  },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_005",
-    "id": "twz_005",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/05_hitch_hiker_road_v2_loop.mp4",
-    "still": "twilight-zone/stills/05_hitch_hiker_road_v2.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_005.lpv",
-      "still": "twilight-zone/device/twz_005.jpg"
-    },
-    "caption": "He's always just ahead, thumb out, waiting for her.",
-    "caption_index": 1,
-    "episode_tag": "the_hitch_hiker",
-    "episode": {
-      "title": "The Hitch-Hiker",
-      "season": 1,
-      "number": 16,
       "year": 1960
     },
     "special": null
@@ -93,11 +93,6 @@
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-10",
-      "key": "twilight-zone/twz_001",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-11",
       "key": "twilight-zone/twz_026",
@@ -392,6 +387,11 @@
       "date": "2026-12-08",
       "key": "twilight-zone/twz_001",
       "caption_index": 2
+    },
+    {
+      "date": "2026-12-09",
+      "key": "twilight-zone/twz_sp18",
+      "caption_index": 0
     }
   ]
 }
