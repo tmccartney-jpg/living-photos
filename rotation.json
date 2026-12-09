@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_003",
+    "id": "twz_003",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/03_four_dollar_room_v2_pingpong.mp4",
+    "still": "twilight-zone/stills/03_four_dollar_room_v2.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_003.lpv",
+      "still": "twilight-zone/device/twz_003.jpg"
+    },
+    "caption": "The man in the mirror wants the room. And the life.",
+    "caption_index": 1,
+    "episode_tag": "nervous_man_in_a_four_dollar_room",
+    "episode": {
+      "title": "Nervous Man in a Four Dollar Room",
+      "season": 2,
+      "number": 3,
+      "year": 1960
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_sp18",
     "id": "twz_sp18",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": "Rich DiOrio's birthday"
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_001",
-    "id": "twz_001",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/bus_stop_001_loop.mp4",
-    "still": "twilight-zone/stills/bus_stop_001.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_001.lpv",
-      "still": "twilight-zone/device/twz_001.jpg"
-    },
-    "caption": "Paul says she imagined the other one. Paul will learn.",
-    "caption_index": 2,
-    "episode_tag": "mirror_image",
-    "episode": {
-      "title": "Mirror Image",
-      "season": 1,
-      "number": 21,
-      "year": 1960
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_003",
       "twilight-zone/twz_030",
       "twilight-zone/twz_020",
       "twilight-zone/twz_008",
@@ -81,6 +80,7 @@
       "twilight-zone/twz_009",
       "twilight-zone/twz_024",
       "twilight-zone/twz_011",
+      "twilight-zone/twz_012",
       "twilight-zone/twz_015",
       "twilight-zone/twz_006",
       "twilight-zone/twz_002",
@@ -89,15 +89,10 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_001"
+    "twilight-zone": "twilight-zone/twz_003"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-11",
-      "key": "twilight-zone/twz_026",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-12",
       "key": "twilight-zone/twz_021",
@@ -392,6 +387,11 @@
       "date": "2026-12-09",
       "key": "twilight-zone/twz_sp18",
       "caption_index": 0
+    },
+    {
+      "date": "2026-12-10",
+      "key": "twilight-zone/twz_003",
+      "caption_index": 1
     }
   ]
 }
