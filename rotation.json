@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_030",
+    "id": "twz_030",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/morgue_door_030.mp4",
+    "still": "twilight-zone/stills/morgue_door_030.jpg",
+    "presence": "rest",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_030.lpv",
+      "still": "twilight-zone/device/twz_030.jpg"
+    },
+    "caption": "Liz keeps waking up in front of Room 22.",
+    "caption_index": 1,
+    "episode_tag": "twenty_two",
+    "episode": {
+      "title": "Twenty Two",
+      "season": 2,
+      "number": 17,
+      "year": 1961
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_003",
     "id": "twz_003",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_sp18",
-    "id": "twz_sp18",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/sp18_rich_loop.mp4",
-    "still": "twilight-zone/stills/sp18_rich.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_sp18.lpv",
-      "still": "twilight-zone/device/twz_sp18.jpg"
-    },
-    "caption": "Every shipment lands on time. Even Rich's birthday.",
-    "caption_index": 0,
-    "episode_tag": "the_odyssey_of_flight_33",
-    "episode": {
-      "title": "The Odyssey of Flight 33",
-      "season": 2,
-      "number": 18,
-      "year": 1961
-    },
-    "special": "Rich DiOrio's birthday"
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_030",
       "twilight-zone/twz_020",
       "twilight-zone/twz_008",
       "twilight-zone/twz_026",
@@ -80,6 +79,7 @@
       "twilight-zone/twz_009",
       "twilight-zone/twz_024",
       "twilight-zone/twz_011",
+      "twilight-zone/twz_010",
       "twilight-zone/twz_012",
       "twilight-zone/twz_015",
       "twilight-zone/twz_006",
@@ -89,15 +89,10 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_003"
+    "twilight-zone": "twilight-zone/twz_030"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-12",
-      "key": "twilight-zone/twz_021",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-13",
       "key": "twilight-zone/twz_019",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-10",
       "key": "twilight-zone/twz_003",
+      "caption_index": 1
+    },
+    {
+      "date": "2026-12-11",
+      "key": "twilight-zone/twz_030",
       "caption_index": 1
     }
   ]
