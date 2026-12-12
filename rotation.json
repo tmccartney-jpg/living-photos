@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_020",
+    "id": "twz_020",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/20_broken_spectacles_loop.mp4",
+    "still": "twilight-zone/stills/broken_spectacles_020.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_020.lpv",
+      "still": "twilight-zone/device/twz_020.jpg"
+    },
+    "caption": "Henry Bemis finally has time to read. Mind the glasses.",
+    "caption_index": 1,
+    "episode_tag": "time_enough_at_last",
+    "episode": {
+      "title": "Time Enough at Last",
+      "season": 1,
+      "number": 8,
+      "year": 1959
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_030",
     "id": "twz_030",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_003",
-    "id": "twz_003",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/03_four_dollar_room_v2_pingpong.mp4",
-    "still": "twilight-zone/stills/03_four_dollar_room_v2.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_003.lpv",
-      "still": "twilight-zone/device/twz_003.jpg"
-    },
-    "caption": "The man in the mirror wants the room. And the life.",
-    "caption_index": 1,
-    "episode_tag": "nervous_man_in_a_four_dollar_room",
-    "episode": {
-      "title": "Nervous Man in a Four Dollar Room",
-      "season": 2,
-      "number": 3,
-      "year": 1960
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_020",
       "twilight-zone/twz_008",
       "twilight-zone/twz_026",
       "twilight-zone/twz_022",
@@ -83,21 +82,17 @@
       "twilight-zone/twz_012",
       "twilight-zone/twz_015",
       "twilight-zone/twz_006",
+      "twilight-zone/twz_029",
       "twilight-zone/twz_002",
       "twilight-zone/twz_004",
       "twilight-zone/twz_021"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_030"
+    "twilight-zone": "twilight-zone/twz_020"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-13",
-      "key": "twilight-zone/twz_019",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-14",
       "key": "twilight-zone/twz_017",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-11",
       "key": "twilight-zone/twz_030",
+      "caption_index": 1
+    },
+    {
+      "date": "2026-12-12",
+      "key": "twilight-zone/twz_020",
       "caption_index": 1
     }
   ]
