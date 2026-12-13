@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_sp19",
+    "id": "twz_sp19",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/sp19_kevin_loop.mp4",
+    "still": "twilight-zone/stills/sp19_kevin.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_sp19.lpv",
+      "still": "twilight-zone/device/twz_sp19.jpg"
+    },
+    "caption": "Kevin Wilcox: four wishes, one birthday. Choose carefully.",
+    "caption_index": 0,
+    "episode_tag": "the_man_in_the_bottle",
+    "episode": {
+      "title": "The Man in the Bottle",
+      "season": 2,
+      "number": 2,
+      "year": 1960
+    },
+    "special": "Kevin Wilcox's birthday"
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_008",
     "id": "twz_008",
     "theme": "twilight-zone",
@@ -22,36 +52,6 @@
       "season": 1,
       "number": 30,
       "year": 1960
-    },
-    "special": null
-  },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_020",
-    "id": "twz_020",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/20_broken_spectacles_loop.mp4",
-    "still": "twilight-zone/stills/broken_spectacles_020.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_020.lpv",
-      "still": "twilight-zone/device/twz_020.jpg"
-    },
-    "caption": "Henry Bemis finally has time to read. Mind the glasses.",
-    "caption_index": 1,
-    "episode_tag": "time_enough_at_last",
-    "episode": {
-      "title": "Time Enough at Last",
-      "season": 1,
-      "number": 8,
-      "year": 1959
     },
     "special": null
   },
@@ -93,11 +93,6 @@
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-15",
-      "key": "twilight-zone/twz_013",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-16",
       "key": "twilight-zone/twz_004",
@@ -392,6 +387,11 @@
       "date": "2026-12-13",
       "key": "twilight-zone/twz_008",
       "caption_index": 1
+    },
+    {
+      "date": "2026-12-14",
+      "key": "twilight-zone/twz_sp19",
+      "caption_index": 0
     }
   ]
 }
