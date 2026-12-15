@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_026",
+    "id": "twz_026",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/26_attic_farmhouse_v2_pingpong.mp4",
+    "still": "twilight-zone/stills/the_attic_farmhouse_026.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_026.lpv",
+      "still": "twilight-zone/device/twz_026.jpg"
+    },
+    "caption": "Read the side of the ship. It's written in English.",
+    "caption_index": 2,
+    "episode_tag": "the_invaders",
+    "episode": {
+      "title": "The Invaders",
+      "season": 2,
+      "number": 15,
+      "year": 1961
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_sp19",
     "id": "twz_sp19",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": "Kevin Wilcox's birthday"
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_008",
-    "id": "twz_008",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/08_willoughby_train_v5_once.mp4",
-    "still": "twilight-zone/stills/08_willoughby_train_v2.jpg",
-    "presence": "rest",
-    "motion": "once",
-    "device": {
-      "clip": "twilight-zone/device/twz_008.lpv",
-      "still": "twilight-zone/device/twz_008.jpg"
-    },
-    "caption": "Gart Williams finally stepped off the train.",
-    "caption_index": 1,
-    "episode_tag": "a_stop_at_willoughby",
-    "episode": {
-      "title": "A Stop at Willoughby",
-      "season": 1,
-      "number": 30,
-      "year": 1960
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_026",
       "twilight-zone/twz_022",
       "twilight-zone/twz_009",
       "twilight-zone/twz_024",
@@ -85,19 +84,15 @@
       "twilight-zone/twz_029",
       "twilight-zone/twz_002",
       "twilight-zone/twz_004",
-      "twilight-zone/twz_021"
+      "twilight-zone/twz_021",
+      "twilight-zone/twz_028"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_008"
+    "twilight-zone": "twilight-zone/twz_026"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-16",
-      "key": "twilight-zone/twz_004",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-17",
       "key": "twilight-zone/twz_016",
@@ -392,6 +387,11 @@
       "date": "2026-12-14",
       "key": "twilight-zone/twz_sp19",
       "caption_index": 0
+    },
+    {
+      "date": "2026-12-15",
+      "key": "twilight-zone/twz_026",
+      "caption_index": 2
     }
   ]
 }
