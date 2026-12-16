@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_022",
+    "id": "twz_022",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/22_cookbook_loop.mp4",
+    "still": "twilight-zone/stills/the_cookbook_022.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_022.lpv",
+      "still": "twilight-zone/device/twz_022.jpg"
+    },
+    "caption": "Board the ship. Dinner's waiting.",
+    "caption_index": 2,
+    "episode_tag": "to_serve_man",
+    "episode": {
+      "title": "To Serve Man",
+      "season": 3,
+      "number": 24,
+      "year": 1962
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_026",
     "id": "twz_026",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_sp19",
-    "id": "twz_sp19",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/sp19_kevin_loop.mp4",
-    "still": "twilight-zone/stills/sp19_kevin.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_sp19.lpv",
-      "still": "twilight-zone/device/twz_sp19.jpg"
-    },
-    "caption": "Kevin Wilcox: four wishes, one birthday. Choose carefully.",
-    "caption_index": 0,
-    "episode_tag": "the_man_in_the_bottle",
-    "episode": {
-      "title": "The Man in the Bottle",
-      "season": 2,
-      "number": 2,
-      "year": 1960
-    },
-    "special": "Kevin Wilcox's birthday"
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_022",
       "twilight-zone/twz_009",
       "twilight-zone/twz_024",
       "twilight-zone/twz_011",
@@ -85,19 +84,15 @@
       "twilight-zone/twz_002",
       "twilight-zone/twz_004",
       "twilight-zone/twz_021",
-      "twilight-zone/twz_028"
+      "twilight-zone/twz_028",
+      "twilight-zone/twz_007"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_026"
+    "twilight-zone": "twilight-zone/twz_022"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-17",
-      "key": "twilight-zone/twz_016",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-18",
       "key": "twilight-zone/twz_002",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-15",
       "key": "twilight-zone/twz_026",
+      "caption_index": 2
+    },
+    {
+      "date": "2026-12-16",
+      "key": "twilight-zone/twz_022",
       "caption_index": 2
     }
   ]
