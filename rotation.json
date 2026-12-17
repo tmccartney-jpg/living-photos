@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_009",
+    "id": "twz_009",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/09_rocking_chair_v2_pingpong.mp4",
+    "still": "twilight-zone/stills/childs_rocking_chair_009.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_009.lpv",
+      "still": "twilight-zone/device/twz_009.jpg"
+    },
+    "caption": "Markie remembers what Helen worked so hard to forget.",
+    "caption_index": 2,
+    "episode_tag": "nightmare_as_a_child",
+    "episode": {
+      "title": "Nightmare as a Child",
+      "season": 1,
+      "number": 29,
+      "year": 1960
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "09:30",
+  "previous_scene": {
     "key": "twilight-zone/twz_022",
     "id": "twz_022",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_026",
-    "id": "twz_026",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/26_attic_farmhouse_v2_pingpong.mp4",
-    "still": "twilight-zone/stills/the_attic_farmhouse_026.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_026.lpv",
-      "still": "twilight-zone/device/twz_026.jpg"
-    },
-    "caption": "Read the side of the ship. It's written in English.",
-    "caption_index": 2,
-    "episode_tag": "the_invaders",
-    "episode": {
-      "title": "The Invaders",
-      "season": 2,
-      "number": 15,
-      "year": 1961
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_009",
       "twilight-zone/twz_024",
       "twilight-zone/twz_011",
       "twilight-zone/twz_010",
@@ -85,19 +84,15 @@
       "twilight-zone/twz_004",
       "twilight-zone/twz_021",
       "twilight-zone/twz_028",
-      "twilight-zone/twz_007"
+      "twilight-zone/twz_007",
+      "twilight-zone/twz_018"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_022"
+    "twilight-zone": "twilight-zone/twz_009"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-18",
-      "key": "twilight-zone/twz_002",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-19",
       "key": "twilight-zone/twz_011",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-16",
       "key": "twilight-zone/twz_022",
+      "caption_index": 2
+    },
+    {
+      "date": "2026-12-17",
+      "key": "twilight-zone/twz_009",
       "caption_index": 2
     }
   ]
