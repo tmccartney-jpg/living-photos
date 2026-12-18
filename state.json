@@ -45,10 +45,11 @@
     "burst_plays": 2,
     "daily_on_arrival": true,
     "arrival_cm": 45,
-    "intro_settle_s": 120,
+    "intro_settle_s": 0,
     "intro_min": 120,
     "intro_max": 180,
-    "intro_s": 6
+    "intro_s": 6,
+    "dark_until_arrival": true
   },
   "easter_egg": {
     "enabled": true,

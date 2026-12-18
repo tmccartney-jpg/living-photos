@@ -35,7 +35,9 @@
 //                                   stayed within arrival_cm this long; then intro -> new scene -> burst
 //     "intro_min": 120, "intro_max": 180,  (fw 19) and comes back at random every 120-180 min
 //                                   while someone is within arrival_cm (0 = off)
-//     "intro_s": 6                  (fw 19) how long the intro shows (default 4)
+//     "intro_s": 6,                 (fw 19) how long the intro shows (default 4)
+//     "dark_until_arrival": true    (fw 21) while the day's new scene waits for someone, the screen
+//                                   is dark; it lights with the intro when they come within arrival_cm
 //   },
 //   "arrival_s": 5,                 (fw 17) when someone arrives the scene keeps moving this long,
 //                                   then freezes (0 / missing = freeze at once, as before)
@@ -73,6 +75,7 @@ typedef struct {
     uint32_t burst_min_s, burst_max_s;
     int burst_plays, arrival_cm;
     uint32_t intro_settle_s, intro_min_s, intro_max_s, intro_ms;   // fw 19
+    bool dark_until_arrival;          // fw 21
 
     bool egg_enabled;
     int egg_max_cm, egg_jitter_cm;
@@ -107,7 +110,9 @@ typedef struct {
 } egg_status_t;
 
 bool stare_active(void);              // frame: scene should move although someone is present
-bool quiet_dark(void);               // quiet hours: screen is dark, frame holds still
+bool quiet_dark(void);
+bool quiet_hours_dark(void);          // fw 21: dark because of quiet hours only (not the morning wait)
+void tuning_morning_hold(bool on);    // fw 21: frame says the day's scene is waiting for an arrival               // quiet hours: screen is dark, frame holds still
 
 void tuning_start(void);              // after sdcard_start()
 void tuning_get(tuning_t *out);

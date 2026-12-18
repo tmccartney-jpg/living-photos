@@ -458,6 +458,7 @@ static bool someone_close(int cm)
 static const scene_t *pick(bool *before_change)
 {
     if (before_change) *before_change = false;
+    if ((preview_secs && preview_count > 0) || test_idx >= 0 || !rot.ok) tuning_morning_hold(false);
     if (preview_secs && preview_count > 0) return &preview_scene;
     if (test_idx >= 0) return &test_scene;
     if (!rot.ok) return NULL;
@@ -471,6 +472,7 @@ static const scene_t *pick(bool *before_change)
         if (cmp < 0 || (cmp == 0 && tm.tm_hour * 60 + tm.tm_min < rot.change_min)) {
             if (before_change) *before_change = true;
             holding = false;
+            tuning_morning_hold(false);
             return &rot.prev;
         }
         // fw 18: past change_at, the new scene waits until someone comes within arrival_cm
@@ -481,7 +483,7 @@ static const scene_t *pick(bool *before_change)
             // so the morning order is: intro (at the scene change) -> new scene -> one burst
             static int64_t settle_since;
             int64_t tn = esp_timer_get_time();
-            bool close = !quiet_dark() && someone_close(tu.arrival_cm);
+            bool close = !quiet_hours_dark() && someone_close(tu.arrival_cm);
             if (!close) settle_since = 0;
             else if (!settle_since) settle_since = tn;
             if (close && tn - settle_since >= (int64_t)tu.intro_settle_s * 1000000) {
@@ -493,11 +495,13 @@ static const scene_t *pick(bool *before_change)
             } else {
                 if (before_change) *before_change = true;
                 holding = true;
+                tuning_morning_hold(true);
                 return &rot.prev;
             }
         }
     }
     holding = false;
+    tuning_morning_hold(false);
     return &rot.today;
 }
 

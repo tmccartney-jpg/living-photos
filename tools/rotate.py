@@ -60,7 +60,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACTIVE_SIZE = 15
 RESERVE_LOW = 3
 HISTORY_KEEP = 60
-CHANGE_AT = "09:30"   # local time the frames switch to today's scene (intro first)
+CHANGE_AT = "06:00"   # local time today's scene becomes due (fw 18+: it then waits, screen dark, until Kevin arrives; intro first)
 THEMES = [
     {"theme": "twilight-zone", "manifest": "twilight-zone/manifest.json",
      "intro_png": "intros/tz_intro.png", "intro_mp4": "intros/tz_intro.mp4"},

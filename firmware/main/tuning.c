@@ -41,6 +41,9 @@ bool stare_active(void) { return stare_on; }
 #define CH422G_BL_OFF    0x0A
 static volatile bool dark;
 bool quiet_dark(void) { return dark; }
+static volatile bool qdark, morning_hold;   // fw 21
+bool quiet_hours_dark(void) { return qdark; }
+void tuning_morning_hold(bool on) { morning_hold = on; }
 
 static void backlight(bool on)
 {
@@ -171,6 +174,7 @@ static void load(void)
         t.intro_max_s = (uint32_t)imax * 60;
         int isec = jint(am, "intro_s", 4);
         t.intro_ms = (uint32_t)(isec < 2 ? 2 : isec > 30 ? 30 : isec) * 1000;
+        t.dark_until_arrival = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(am, "dark_until_arrival"));
         t.arrival_cm = jint(am, "arrival_cm", 45);
         if (t.arrival_cm < 20) t.arrival_cm = 20;
         if (t.arrival_cm > 400) t.arrival_cm = 400;
@@ -285,13 +289,16 @@ static void tuning_task(void *arg)
 
         // quiet hours: dark outside office hours unless someone was seen recently or a menu is open
         if (real) seen_us = now;
-        bool want_dark = t.quiet_on && !office_hours(&t) && !frame_overlay_open() &&
-                         !(seen_us && now - seen_us < (int64_t)t.linger_s * 1000000);
+        bool want_q = t.quiet_on && !office_hours(&t) && !frame_overlay_open() &&
+                      !(seen_us && now - seen_us < (int64_t)t.linger_s * 1000000);
+        qdark = want_q;
+        // fw 21: dark while the day's new scene waits for Kevin (the arrival lights it with the intro)
+        bool want_dark = want_q || (t.ambient_on && t.dark_until_arrival && morning_hold && !frame_overlay_open());
         if (want_dark != dark) {
             dark = want_dark;
             backlight(!dark);
             last_bl = now;
-            ESP_LOGI(TAG, "quiet hours: screen %s", dark ? "dark" : "lit");
+            ESP_LOGI(TAG, "%s: screen %s", want_q || !dark ? "quiet hours" : "waiting for arrival", dark ? "dark" : "lit");
         } else if (dark && now - last_bl > 30000000) {         // keep it dark (e.g. after a night update)
             backlight(false);
             last_bl = now;
