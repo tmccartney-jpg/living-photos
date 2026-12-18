@@ -477,12 +477,19 @@ static const scene_t *pick(bool *before_change)
         tuning_t tu;
         tuning_get(&tu);
         if (tu.ambient_on && tu.daily_on_arrival && scene_motion_on() && strcmp(released_date, rot.date)) {
-            if (!quiet_dark() && someone_close(tu.arrival_cm)) {
+            // fw 20: release only once someone has stayed within arrival_cm for intro_settle_s,
+            // so the morning order is: intro (at the scene change) -> new scene -> one burst
+            static int64_t settle_since;
+            int64_t tn = esp_timer_get_time();
+            bool close = !quiet_dark() && someone_close(tu.arrival_cm);
+            if (!close) settle_since = 0;
+            else if (!settle_since) settle_since = tn;
+            if (close && tn - settle_since >= (int64_t)tu.intro_settle_s * 1000000) {
                 snprintf(released_date, sizeof(released_date), "%s", rot.date);
                 burst_on_start = true;
                 holding = false;
-                if (tu.intro_settle_s) { skip_intro = true; settle_intro = true; }
-                ESP_LOGI(TAG, "arrival within %d cm: today's scene (%s) comes up", tu.arrival_cm, rot.today.key);
+                settle_since = 0;
+                ESP_LOGI(TAG, "settled within %d cm: intro, then today's scene (%s)", tu.arrival_cm, rot.today.key);
             } else {
                 if (before_change) *before_change = true;
                 holding = true;

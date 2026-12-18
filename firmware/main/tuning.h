@@ -31,8 +31,8 @@
 //     "burst_plays": 2,             each burst plays the clip 1..2 times, then freezes where it stopped
 //     "daily_on_arrival": true,     the day's new scene waits (after change_at) until someone comes
 //     "arrival_cm": 45,             within arrival_cm; then new scene, one burst, freeze
-//     "intro_settle_s": 120,        (fw 19) the intro waits until someone has stayed within
-//                                   arrival_cm this long after the morning change (0 = intro at once)
+//     "intro_settle_s": 120,        (fw 20) after change_at, the new scene waits until someone has
+//                                   stayed within arrival_cm this long; then intro -> new scene -> burst
 //     "intro_min": 120, "intro_max": 180,  (fw 19) and comes back at random every 120-180 min
 //                                   while someone is within arrival_cm (0 = off)
 //     "intro_s": 6                  (fw 19) how long the intro shows (default 4)
