@@ -37,7 +37,7 @@
   "stare_max_cm": 40,
   "stare_jitter_cm": 15,
   "stare_still_max": 12000,
-  "arrival_s": 5,
+  "arrival_s": 0,
   "ambient": {
     "enabled": true,
     "burst_min": 60,

@@ -903,7 +903,10 @@ static void play_scene(const scene_t *sc)
                     next_intro_us = esp_timer_get_time() +
                                     ((int64_t)tu.intro_min_s + (ispan ? esp_random() % (ispan + 1) : 0)) * 1000000;
                 set_in_use(sc->clip, sc->still, NULL);
-                if (is_clip) have_frame = false, at_rest = false;
+                if (is_clip) {
+                    have_frame = false, at_rest = false;
+                    if (!burst_left) { burst_left = clip.nframes; bursts_n++; }   // fw 22: one play after the intro
+                }
                 else if (still_ok) show_jpeg_file(sc->still);
                 else blank();
                 caption_show(sc->caption, sc->episode);
