@@ -440,6 +440,8 @@ static bool scene_motion_on(void);
 static char released_date[12];        // rotation date whose scene an arrival has released
 static volatile bool holding;         // waiting for the arrival (status line shows "wait")
 static volatile bool burst_on_start;  // play one burst as soon as the released scene is up
+static volatile bool skip_intro;      // fw 19: the morning change skips the intro ...
+static volatile bool settle_intro;    // ... and plays it once someone has settled in
 static volatile uint32_t bursts_n;
 uint32_t frame_bursts(void) { return bursts_n; }
 
@@ -479,6 +481,7 @@ static const scene_t *pick(bool *before_change)
                 snprintf(released_date, sizeof(released_date), "%s", rot.date);
                 burst_on_start = true;
                 holding = false;
+                if (tu.intro_settle_s) { skip_intro = true; settle_intro = true; }
                 ESP_LOGI(TAG, "arrival within %d cm: today's scene (%s) comes up", tu.arrival_cm, rot.today.key);
             } else {
                 if (before_change) *before_change = true;
@@ -790,8 +793,14 @@ static void play_intro(const char *path)
         blank();
         return;
     }
-    vTaskDelay(pdMS_TO_TICKS(INTRO_MS));
+    tuning_t tu;
+    tuning_get(&tu);
+    vTaskDelay(pdMS_TO_TICKS(tu.ambient_on && tu.intro_ms ? tu.intro_ms : INTRO_MS));
 }
+
+// fw 19: intros counted for the report
+static volatile uint32_t intros_n;
+uint32_t frame_intros(void) { return intros_n; }
 
 static volatile int64_t hb_us;      // frame task heartbeat (OTA health check)
 int64_t frame_heartbeat_us(void) { return hb_us; }
@@ -845,6 +854,8 @@ static void play_scene(const scene_t *sc)
     static bool was_present = true;       // static: an arrival survives a scene change
     static int64_t arrive_us;
     static int64_t next_burst_us;         // fw 18: next ambient burst
+    static int64_t next_intro_us;         // fw 19: next random intro
+    static int64_t close_since;           // fw 19: someone within arrival_cm since
     uint32_t burst_left = 0;              // frames still to play in this burst
     tuning_t tu;
     tuning_get(&tu);
@@ -860,6 +871,34 @@ static void play_scene(const scene_t *sc)
 
     while (1) {
         hb_us = esp_timer_get_time();
+        // fw 19: intro once someone has settled in after the morning change, and at random
+        if (!diag_open && !preview_secs && test_idx < 0 && tu.ambient_on && scene_motion_on() &&
+            !quiet_dark() && !stare_active()) {
+            int64_t tn = esp_timer_get_time();
+            bool close = someone_close(tu.arrival_cm);
+            if (!close) close_since = 0;
+            else if (!close_since) close_since = tn;
+            uint32_t ispan = tu.intro_max_s - tu.intro_min_s;
+            if (tu.intro_min_s && !next_intro_us)
+                next_intro_us = tn + ((int64_t)tu.intro_min_s + (ispan ? esp_random() % (ispan + 1) : 0)) * 1000000;
+            bool settled = settle_intro && close_since && tn - close_since >= (int64_t)tu.intro_settle_s * 1000000;
+            bool random_due = tu.intro_min_s && !settle_intro && close && next_intro_us && tn >= next_intro_us;
+            if (settled || random_due) {
+                ESP_LOGI(TAG, "intro: %s", settled ? "settled in" : "random");
+                settle_intro = false;
+                intros_n++;
+                play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
+                if (tu.intro_min_s)
+                    next_intro_us = esp_timer_get_time() +
+                                    ((int64_t)tu.intro_min_s + (ispan ? esp_random() % (ispan + 1) : 0)) * 1000000;
+                set_in_use(sc->clip, sc->still, NULL);
+                if (is_clip) have_frame = false, at_rest = false;
+                else if (still_ok) show_jpeg_file(sc->still);
+                else blank();
+                caption_show(sc->caption, sc->episode);
+                wake = xTaskGetTickCount();
+            }
+        }
         char egg[96];
         if (!diag_open && !preview_secs && scene_motion_on() && egg_take(egg, sizeof(egg))) {
             play_egg(sc, egg);
@@ -1003,7 +1042,8 @@ static void frame_task(void *arg)
         scene_t cur = *want;     // copy: rotation may be reloaded while playing
         ESP_LOGI(TAG, "showing %s%s: \"%s\"", cur.key, cur.rest ? " (rest)" : "", cur.caption);
         bool in_preview = preview_secs && want == &preview_scene;
-        if (!in_preview || preview_intro) play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
+        if (in_preview ? preview_intro : !skip_intro) { play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO); intros_n++; }
+        skip_intro = false;
         if (in_preview) {
             preview_intro = false;
             preview_scene_us = esp_timer_get_time();

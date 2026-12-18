@@ -30,7 +30,12 @@
 //     "burst_min": 60, "burst_max": 90,  a burst every 60-90 min at random while someone's there
 //     "burst_plays": 2,             each burst plays the clip 1..2 times, then freezes where it stopped
 //     "daily_on_arrival": true,     the day's new scene waits (after change_at) until someone comes
-//     "arrival_cm": 45              within arrival_cm; then intro, new scene, one burst, freeze
+//     "arrival_cm": 45,             within arrival_cm; then new scene, one burst, freeze
+//     "intro_settle_s": 120,        (fw 19) the intro waits until someone has stayed within
+//                                   arrival_cm this long after the morning change (0 = intro at once)
+//     "intro_min": 120, "intro_max": 180,  (fw 19) and comes back at random every 120-180 min
+//                                   while someone is within arrival_cm (0 = off)
+//     "intro_s": 6                  (fw 19) how long the intro shows (default 4)
 //   },
 //   "arrival_s": 5,                 (fw 17) when someone arrives the scene keeps moving this long,
 //                                   then freezes (0 / missing = freeze at once, as before)
@@ -67,6 +72,7 @@ typedef struct {
     bool ambient_on, daily_on_arrival; // fw 18 ambient motion
     uint32_t burst_min_s, burst_max_s;
     int burst_plays, arrival_cm;
+    uint32_t intro_settle_s, intro_min_s, intro_max_s, intro_ms;   // fw 19
 
     bool egg_enabled;
     int egg_max_cm, egg_jitter_cm;

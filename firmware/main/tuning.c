@@ -160,6 +160,17 @@ static void load(void)
         t.burst_plays = jint(am, "burst_plays", 2);
         if (t.burst_plays < 1) t.burst_plays = 1;
         if (t.burst_plays > 5) t.burst_plays = 5;
+        int is = jint(am, "intro_settle_s", 0);
+        t.intro_settle_s = (uint32_t)(is < 0 ? 0 : is > 3600 ? 3600 : is);
+        int imin = jint(am, "intro_min", 0), imax = jint(am, "intro_max", 0);
+        if (imin < 0) imin = 0;
+        if (imin > 1440) imin = 1440;
+        if (imax < imin) imax = imin;
+        if (imax > 1440) imax = 1440;
+        t.intro_min_s = (uint32_t)imin * 60;
+        t.intro_max_s = (uint32_t)imax * 60;
+        int isec = jint(am, "intro_s", 4);
+        t.intro_ms = (uint32_t)(isec < 2 ? 2 : isec > 30 ? 30 : isec) * 1000;
         t.arrival_cm = jint(am, "arrival_cm", 45);
         if (t.arrival_cm < 20) t.arrival_cm = 20;
         if (t.arrival_cm > 400) t.arrival_cm = 400;

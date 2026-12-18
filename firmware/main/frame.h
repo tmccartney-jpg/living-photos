@@ -35,5 +35,6 @@ void frame_status(char *buf, size_t len);     // one or two lines for the diagno
 bool frame_file_in_use(const char *full_path); // sync: never replace the file on screen
 #include <stdint.h>
 uint32_t frame_arrivals(void);
-uint32_t frame_bursts(void);                  // fw 18: ambient bursts since boot                // fw 17: arrival-motion runs since boot
+uint32_t frame_bursts(void);
+uint32_t frame_intros(void);                  // fw 19: intros shown since boot                  // fw 18: ambient bursts since boot                // fw 17: arrival-motion runs since boot
 int64_t frame_heartbeat_us(void);             // last time the frame task looped (esp_timer us); 0 = never
