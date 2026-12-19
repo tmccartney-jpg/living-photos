@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_011",
+    "id": "twz_011",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/barbershop_mirror_011.mp4",
+    "still": "twilight-zone/stills/barbershop_mirror_011.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_011.lpv",
+      "still": "twilight-zone/device/twz_011.jpg"
+    },
+    "caption": "The last face he borrowed already had enemies.",
+    "caption_index": 2,
+    "episode_tag": "the_four_of_us_are_dying",
+    "episode": {
+      "title": "The Four of Us Are Dying",
+      "season": 1,
+      "number": 13,
+      "year": 1960
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_024",
     "id": "twz_024",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "09:30",
-  "previous_scene": {
-    "key": "twilight-zone/twz_009",
-    "id": "twz_009",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/09_rocking_chair_v2_pingpong.mp4",
-    "still": "twilight-zone/stills/childs_rocking_chair_009.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_009.lpv",
-      "still": "twilight-zone/device/twz_009.jpg"
-    },
-    "caption": "Markie remembers what Helen worked so hard to forget.",
-    "caption_index": 2,
-    "episode_tag": "nightmare_as_a_child",
-    "episode": {
-      "title": "Nightmare as a Child",
-      "season": 1,
-      "number": 29,
-      "year": 1960
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_011",
       "twilight-zone/twz_010",
       "twilight-zone/twz_012",
       "twilight-zone/twz_013",
@@ -80,6 +79,7 @@
       "twilight-zone/twz_006",
       "twilight-zone/twz_029",
       "twilight-zone/twz_002",
+      "twilight-zone/twz_014",
       "twilight-zone/twz_004",
       "twilight-zone/twz_021",
       "twilight-zone/twz_028",
@@ -89,15 +89,10 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_024"
+    "twilight-zone": "twilight-zone/twz_011"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-20",
-      "key": "twilight-zone/twz_028",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-21",
       "key": "twilight-zone/twz_018",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-18",
       "key": "twilight-zone/twz_024",
+      "caption_index": 2
+    },
+    {
+      "date": "2026-12-19",
+      "key": "twilight-zone/twz_011",
       "caption_index": 2
     }
   ]
