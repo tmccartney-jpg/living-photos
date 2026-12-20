@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_010",
+    "id": "twz_010",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/little_girl_lost_010.mp4",
+    "still": "twilight-zone/stills/little_girl_lost_010.jpg",
+    "presence": "rest",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_010.lpv",
+      "still": "twilight-zone/device/twz_010.jpg"
+    },
+    "caption": "The dog went in first. The dog came back.",
+    "caption_index": 2,
+    "episode_tag": "little_girl_lost",
+    "episode": {
+      "title": "Little Girl Lost",
+      "season": 3,
+      "number": 26,
+      "year": 1962
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_011",
     "id": "twz_011",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_024",
-    "id": "twz_024",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/24_doll_on_shelf_turn.mp4",
-    "still": "twilight-zone/stills/doll_on_the_shelf_024.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_024.lpv",
-      "still": "twilight-zone/device/twz_024.jpg"
-    },
-    "caption": "Talky Tina only says the nice things to Christie.",
-    "caption_index": 2,
-    "episode_tag": "living_doll",
-    "episode": {
-      "title": "Living Doll",
-      "season": 5,
-      "number": 6,
-      "year": 1963
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_010",
       "twilight-zone/twz_012",
       "twilight-zone/twz_013",
       "twilight-zone/twz_015",
@@ -84,20 +83,16 @@
       "twilight-zone/twz_021",
       "twilight-zone/twz_028",
       "twilight-zone/twz_007",
+      "twilight-zone/twz_027",
       "twilight-zone/twz_018",
       "twilight-zone/twz_016"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_011"
+    "twilight-zone": "twilight-zone/twz_010"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-21",
-      "key": "twilight-zone/twz_018",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-22",
       "key": "twilight-zone/twz_024",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-19",
       "key": "twilight-zone/twz_011",
+      "caption_index": 2
+    },
+    {
+      "date": "2026-12-20",
+      "key": "twilight-zone/twz_010",
       "caption_index": 2
     }
   ]
