@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_015",
+    "id": "twz_015",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/15_midnight_sun_v2_loop.mp4",
+    "still": "twilight-zone/stills/15_midnight_sun_v2.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_015.lpv",
+      "still": "twilight-zone/device/twz_015.jpg"
+    },
+    "caption": "The Earth is falling toward the sun. Norma keeps painting.",
+    "caption_index": 1,
+    "episode_tag": "the_midnight_sun",
+    "episode": {
+      "title": "The Midnight Sun",
+      "season": 3,
+      "number": 10,
+      "year": 1961
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_013",
     "id": "twz_013",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_012",
-    "id": "twz_012",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/radio_dial_012.mp4",
-    "still": "twilight-zone/stills/radio_dial_012.jpg",
-    "presence": "rest",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_012.lpv",
-      "still": "twilight-zone/device/twz_012.jpg"
-    },
-    "caption": "Ed turns the dial back twenty years. Vinnie is waiting there.",
-    "caption_index": 1,
-    "episode_tag": "static",
-    "episode": {
-      "title": "Static",
-      "season": 2,
-      "number": 20,
-      "year": 1961
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_015",
       "twilight-zone/twz_006",
       "twilight-zone/twz_029",
       "twilight-zone/twz_002",
@@ -81,6 +80,7 @@
       "twilight-zone/twz_021",
       "twilight-zone/twz_028",
       "twilight-zone/twz_017",
+      "twilight-zone/twz_025",
       "twilight-zone/twz_007",
       "twilight-zone/twz_027",
       "twilight-zone/twz_019",
@@ -89,15 +89,10 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_013"
+    "twilight-zone": "twilight-zone/twz_015"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-24",
-      "key": "twilight-zone/twz_009",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-25",
       "key": "twilight-zone/twz_022",
@@ -392,6 +387,11 @@
       "date": "2026-12-22",
       "key": "twilight-zone/twz_013",
       "caption_index": 2
+    },
+    {
+      "date": "2026-12-23",
+      "key": "twilight-zone/twz_015",
+      "caption_index": 1
     }
   ]
 }
