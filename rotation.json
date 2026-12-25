@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_sp06",
+    "id": "twz_sp06",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/sp06_christmas_loop.mp4",
+    "still": "twilight-zone/stills/sp06_christmas.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_sp06.lpv",
+      "still": "twilight-zone/device/twz_sp06.jpg"
+    },
+    "caption": "Henry Corwin's bag never runs empty. Merry Christmas.",
+    "caption_index": 1,
+    "episode_tag": "the_night_of_the_meek",
+    "episode": {
+      "title": "The Night of the Meek",
+      "season": 2,
+      "number": 11,
+      "year": 1960
+    },
+    "special": "Christmas"
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_sp06",
     "id": "twz_sp06",
     "theme": "twilight-zone",
@@ -24,36 +54,6 @@
       "year": 1960
     },
     "special": "Christmas"
-  },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_015",
-    "id": "twz_015",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/15_midnight_sun_v2_loop.mp4",
-    "still": "twilight-zone/stills/15_midnight_sun_v2.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_015.lpv",
-      "still": "twilight-zone/device/twz_015.jpg"
-    },
-    "caption": "The Earth is falling toward the sun. Norma keeps painting.",
-    "caption_index": 1,
-    "episode_tag": "the_midnight_sun",
-    "episode": {
-      "title": "The Midnight Sun",
-      "season": 3,
-      "number": 10,
-      "year": 1961
-    },
-    "special": null
   },
   "crossfade": {
     "active": false,
@@ -93,11 +93,6 @@
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-26",
-      "key": "twilight-zone/twz_010",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-27",
       "key": "twilight-zone/twz_007",
@@ -392,6 +387,11 @@
       "date": "2026-12-24",
       "key": "twilight-zone/twz_sp06",
       "caption_index": 0
+    },
+    {
+      "date": "2026-12-25",
+      "key": "twilight-zone/twz_sp06",
+      "caption_index": 1
     }
   ]
 }
