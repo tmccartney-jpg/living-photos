@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "timezone": "America/New_York",
   "scene": {
-    "key": "twilight-zone/twz_sp06",
-    "id": "twz_sp06",
+    "key": "twilight-zone/twz_006",
+    "id": "twz_006",
     "theme": "twilight-zone",
-    "video": "twilight-zone/videos/sp06_christmas_loop.mp4",
-    "still": "twilight-zone/stills/sp06_christmas.jpg",
+    "video": null,
+    "still": "twilight-zone/stills/rotary_phone_off_the_hook_006.jpg",
     "presence": "freeze",
     "motion": "loop",
     "device": {
-      "clip": "twilight-zone/device/twz_sp06.lpv",
-      "still": "twilight-zone/device/twz_sp06.jpg"
+      "clip": null,
+      "still": "twilight-zone/device/twz_006.jpg"
     },
-    "caption": "Henry Corwin's bag never runs empty. Merry Christmas.",
+    "caption": "Billy talks to Grandma every night. Grandma's been gone a week.",
     "caption_index": 1,
-    "episode_tag": "the_night_of_the_meek",
+    "episode_tag": "long_distance_call",
     "episode": {
-      "title": "The Night of the Meek",
+      "title": "Long Distance Call",
       "season": 2,
-      "number": 11,
-      "year": 1960
+      "number": 22,
+      "year": 1961
     },
-    "special": "Christmas"
+    "special": null
   },
   "intro": {
     "theme": "twilight-zone",
@@ -44,8 +44,8 @@
       "clip": "twilight-zone/device/twz_sp06.lpv",
       "still": "twilight-zone/device/twz_sp06.jpg"
     },
-    "caption": "Merry Christmas, from the other side of the signpost.",
-    "caption_index": 0,
+    "caption": "Henry Corwin's bag never runs empty. Merry Christmas.",
+    "caption_index": 1,
     "episode_tag": "the_night_of_the_meek",
     "episode": {
       "title": "The Night of the Meek",
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_006",
       "twilight-zone/twz_029",
       "twilight-zone/twz_002",
       "twilight-zone/twz_014",
@@ -84,20 +83,16 @@
       "twilight-zone/twz_007",
       "twilight-zone/twz_027",
       "twilight-zone/twz_019",
+      "twilight-zone/twz_023",
       "twilight-zone/twz_018",
       "twilight-zone/twz_016"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_015"
+    "twilight-zone": "twilight-zone/twz_006"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-27",
-      "key": "twilight-zone/twz_007",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-28",
       "key": "twilight-zone/twz_023",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-25",
       "key": "twilight-zone/twz_sp06",
+      "caption_index": 1
+    },
+    {
+      "date": "2026-12-26",
+      "key": "twilight-zone/twz_006",
       "caption_index": 1
     }
   ]

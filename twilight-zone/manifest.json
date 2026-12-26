@@ -15,7 +15,7 @@
       "mood_tags": [
         "isolation"
       ],
-      "pool": "retired",
+      "pool": "reserve",
       "last_shown": "2026-12-08",
       "times_shown": 3,
       "weight": 1,
@@ -149,9 +149,9 @@
       ],
       "episode_tag": "long_distance_call",
       "mood_tags": [],
-      "pool": "active",
-      "last_shown": "2026-11-04",
-      "times_shown": 1,
+      "pool": "retired",
+      "last_shown": "2026-12-26",
+      "times_shown": 2,
       "weight": 1,
       "release_date": null,
       "device": {
@@ -622,7 +622,7 @@
       ],
       "episode_tag": "walking_distance",
       "mood_tags": [],
-      "pool": "reserve",
+      "pool": "active",
       "last_shown": "2026-12-06",
       "times_shown": 2,
       "weight": 1,
