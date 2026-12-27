@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_029",
+    "id": "twz_029",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/29_ventriloquist_dummy_pingpong.mp4",
+    "still": "twilight-zone/stills/ventriloquist_dummy_029.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_029.lpv",
+      "still": "twilight-zone/device/twz_029.jpg"
+    },
+    "caption": "Willie has a new partner now. He does the talking.",
+    "caption_index": 2,
+    "episode_tag": "the_dummy",
+    "episode": {
+      "title": "The Dummy",
+      "season": 3,
+      "number": 33,
+      "year": 1962
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_006",
     "id": "twz_006",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_sp06",
-    "id": "twz_sp06",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/sp06_christmas_loop.mp4",
-    "still": "twilight-zone/stills/sp06_christmas.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_sp06.lpv",
-      "still": "twilight-zone/device/twz_sp06.jpg"
-    },
-    "caption": "Henry Corwin's bag never runs empty. Merry Christmas.",
-    "caption_index": 1,
-    "episode_tag": "the_night_of_the_meek",
-    "episode": {
-      "title": "The Night of the Meek",
-      "season": 2,
-      "number": 11,
-      "year": 1960
-    },
-    "special": "Christmas"
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_029",
       "twilight-zone/twz_002",
       "twilight-zone/twz_014",
       "twilight-zone/twz_004",
@@ -85,19 +84,15 @@
       "twilight-zone/twz_019",
       "twilight-zone/twz_023",
       "twilight-zone/twz_018",
-      "twilight-zone/twz_016"
+      "twilight-zone/twz_016",
+      "twilight-zone/twz_005"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_006"
+    "twilight-zone": "twilight-zone/twz_029"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-28",
-      "key": "twilight-zone/twz_023",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-29",
       "key": "twilight-zone/twz_014",
@@ -392,6 +387,11 @@
       "date": "2026-12-26",
       "key": "twilight-zone/twz_006",
       "caption_index": 1
+    },
+    {
+      "date": "2026-12-27",
+      "key": "twilight-zone/twz_029",
+      "caption_index": 2
     }
   ]
 }
