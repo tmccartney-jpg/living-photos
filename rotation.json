@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_002",
+    "id": "twz_002",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/cornfield_farmhouse_002.mp4",
+    "still": "twilight-zone/stills/cornfield_farmhouse_002.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_002.lpv",
+      "still": "twilight-zone/device/twz_002.jpg"
+    },
+    "caption": "No one goes past the end of the road anymore.",
+    "caption_index": 2,
+    "episode_tag": "its_a_good_life",
+    "episode": {
+      "title": "It's a Good Life",
+      "season": 3,
+      "number": 8,
+      "year": 1961
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_029",
     "id": "twz_029",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_006",
-    "id": "twz_006",
-    "theme": "twilight-zone",
-    "video": null,
-    "still": "twilight-zone/stills/rotary_phone_off_the_hook_006.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": null,
-      "still": "twilight-zone/device/twz_006.jpg"
-    },
-    "caption": "Billy talks to Grandma every night. Grandma's been gone a week.",
-    "caption_index": 1,
-    "episode_tag": "long_distance_call",
-    "episode": {
-      "title": "Long Distance Call",
-      "season": 2,
-      "number": 22,
-      "year": 1961
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_002",
       "twilight-zone/twz_014",
       "twilight-zone/twz_004",
       "twilight-zone/twz_021",
@@ -85,19 +84,15 @@
       "twilight-zone/twz_023",
       "twilight-zone/twz_018",
       "twilight-zone/twz_016",
-      "twilight-zone/twz_005"
+      "twilight-zone/twz_005",
+      "twilight-zone/twz_001"
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_029"
+    "twilight-zone": "twilight-zone/twz_002"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-29",
-      "key": "twilight-zone/twz_014",
-      "caption_index": 0
-    },
     {
       "date": "2026-10-30",
       "key": "twilight-zone/twz_sp04",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-27",
       "key": "twilight-zone/twz_029",
+      "caption_index": 2
+    },
+    {
+      "date": "2026-12-28",
+      "key": "twilight-zone/twz_002",
       "caption_index": 2
     }
   ]

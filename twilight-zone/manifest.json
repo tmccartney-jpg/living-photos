@@ -15,7 +15,7 @@
       "mood_tags": [
         "isolation"
       ],
-      "pool": "reserve",
+      "pool": "active",
       "last_shown": "2026-12-08",
       "times_shown": 3,
       "weight": 1,
@@ -42,9 +42,9 @@
       ],
       "episode_tag": "its_a_good_life",
       "mood_tags": [],
-      "pool": "active",
-      "last_shown": "2026-11-18",
-      "times_shown": 2,
+      "pool": "retired",
+      "last_shown": "2026-12-28",
+      "times_shown": 3,
       "weight": 1,
       "release_date": null,
       "device": {
@@ -813,7 +813,7 @@
       ],
       "episode_tag": "twenty_two",
       "mood_tags": [],
-      "pool": "retired",
+      "pool": "reserve",
       "last_shown": "2026-12-11",
       "times_shown": 2,
       "weight": 1,
