@@ -49,6 +49,7 @@
     "intro_min": 120,
     "intro_max": 180,
     "intro_s": 6,
+    "morning_wink": true,
     "dark_until_arrival": true,
     "glow_ms": 0,
     "glow": 110
