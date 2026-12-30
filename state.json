@@ -33,10 +33,10 @@
   },
   "reveal": "stare",
   "stare_s": 15,
-  "stare_far_cm": 45,
-  "stare_max_cm": 40,
+  "stare_far_cm": 75,
+  "stare_max_cm": 60,
   "stare_jitter_cm": 15,
-  "stare_still_max": 12000,
+  "stare_still_max": 1000000,
   "arrival_s": 0,
   "ambient": {
     "enabled": true,
