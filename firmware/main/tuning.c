@@ -174,6 +174,11 @@ static void load(void)
         t.intro_max_s = (uint32_t)imax * 60;
         int isec = jint(am, "intro_s", 4);
         t.intro_ms = (uint32_t)(isec < 2 ? 2 : isec > 30 ? 30 : isec) * 1000;
+        int gm = jint(am, "glow_ms", 0);
+        t.glow_ms = (uint32_t)(gm < 0 ? 0 : gm > 15000 ? 15000 : gm);
+        t.glow_peak = jint(am, "glow", 110);
+        if (t.glow_peak < 0) t.glow_peak = 0;
+        if (t.glow_peak > 255) t.glow_peak = 255;
         t.dark_until_arrival = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(am, "dark_until_arrival"));
         t.arrival_cm = jint(am, "arrival_cm", 45);
         if (t.arrival_cm < 20) t.arrival_cm = 20;

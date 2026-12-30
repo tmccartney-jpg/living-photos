@@ -655,6 +655,27 @@ static void blank(void)
     }
 }
 
+// fw 23 glow: the picture washes toward white and back (LVGL image recolor), to catch the eye
+static void glow_cb(void *o, int32_t v) { lv_obj_set_style_img_recolor_opa((lv_obj_t *)o, (lv_opa_t)v, 0); }
+static void glow_start(uint32_t ms, int peak)
+{
+    if (!ms || peak <= 0) return;
+    if (esp_lv_adapter_lock(-1) != ESP_OK) return;
+    lv_anim_del(img, glow_cb);
+    lv_obj_set_style_img_recolor(img, lv_color_white(), 0);
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, img);
+    lv_anim_set_exec_cb(&a, glow_cb);
+    lv_anim_set_values(&a, 0, peak);
+    lv_anim_set_time(&a, ms / 4);                 // rise
+    lv_anim_set_playback_delay(&a, ms / 4);       // hold
+    lv_anim_set_playback_time(&a, ms / 2);        // fade back
+    lv_anim_set_path_cb(&a, lv_anim_path_ease_in_out);
+    lv_anim_start(&a);
+    esp_lv_adapter_unlock();
+}
+
 // Playback timing, summed per clip frame and logged every 10 s (see play_scene).
 static int64_t t_read_us, t_dec_us, t_lock_us;
 static uint32_t t_frames, t_late;
@@ -868,6 +889,7 @@ static void play_scene(const scene_t *sc)
     static int64_t next_intro_us;         // fw 19: next random intro
     static int64_t close_since;           // fw 19: someone within arrival_cm since
     uint32_t burst_left = 0;              // frames still to play in this burst
+    int64_t burst_go_us = 0;              // fw 23: motion starts here (after the glow's lead-in)
     tuning_t tu;
     tuning_get(&tu);
     if (burst_on_start) {
@@ -875,6 +897,8 @@ static void play_scene(const scene_t *sc)
         if (is_clip && tu.ambient_on) {
             burst_left = clip.nframes;
             bursts_n++;
+            glow_start(tu.glow_ms, tu.glow_peak);
+            burst_go_us = esp_timer_get_time() + (tu.glow_ms ? 1000000 : 0);
             next_burst_us = esp_timer_get_time() + (int64_t)tu.burst_min_s * 1000000;
             ESP_LOGI(TAG, "burst: arrival, %lu frames", (unsigned long)burst_left);
         }
@@ -905,7 +929,12 @@ static void play_scene(const scene_t *sc)
                 set_in_use(sc->clip, sc->still, NULL);
                 if (is_clip) {
                     have_frame = false, at_rest = false;
-                    if (!burst_left) { burst_left = clip.nframes; bursts_n++; }   // fw 22: one play after the intro
+                    if (!burst_left) {                                          // fw 22: one play after the intro
+                        burst_left = clip.nframes;
+                        bursts_n++;
+                        glow_start(tu.glow_ms, tu.glow_peak);
+                        burst_go_us = esp_timer_get_time() + (tu.glow_ms ? 1000000 : 0);
+                    }
                 }
                 else if (still_ok) show_jpeg_file(sc->still);
                 else blank();
@@ -949,6 +978,8 @@ static void play_scene(const scene_t *sc)
                     int plays = 1 + (int)(esp_random() % (uint32_t)tu.burst_plays);
                     burst_left = clip.nframes * (uint32_t)plays;
                     bursts_n++;
+                    glow_start(tu.glow_ms, tu.glow_peak);
+                    burst_go_us = tnow + (tu.glow_ms ? 1000000 : 0);
                     uint32_t span = tu.burst_max_s - tu.burst_min_s;
                     next_burst_us = tnow + ((int64_t)tu.burst_min_s + (span ? esp_random() % (span + 1) : 0)) * 1000000;
                     ESP_LOGI(TAG, "burst: %d play(s), next in %lld min", plays, (next_burst_us - tnow) / 60000000);
@@ -956,7 +987,7 @@ static void play_scene(const scene_t *sc)
             } else {
                 burst_left = 0;
             }
-            if (burst_left) p.present = false;        // burst: moving, then freezes where it stops
+            if (burst_left && tnow >= burst_go_us) p.present = false;  // burst: moving, then freezes where it stops
             if (quiet_dark()) p.present = true;       // quiet hours: screen dark, nothing to play
             if (is_clip) {
                 if (!p.present) {
