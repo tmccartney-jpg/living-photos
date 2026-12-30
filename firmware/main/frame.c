@@ -30,6 +30,7 @@ static const char *TAG = "frame";
 #define SD               SD_MOUNT_POINT "/"
 #define ROTATION_PATH    SD "rotation.json"
 #define DEFAULT_INTRO    "intros/device/tz_intro.jpg"
+#define WINK_CLIP        "intros/device/tz_egg.lpv"   // fw 27: the intro, every time
 #define DEFAULT_THEME    "twilight-zone"
 #define INTRO_MS         4000
 #define ROT_CHECK_MS     10000
@@ -925,7 +926,7 @@ static void play_scene(const scene_t *sc)
                 ESP_LOGI(TAG, "intro: %s", settled ? "settled in" : "random");
                 settle_intro = false;
                 intros_n++;
-                if (tu.intro_wink && tu.egg_clip[0]) play_egg(sc, tu.egg_clip);   // fw 25: moving intro
+                if (exists(SD WINK_CLIP)) play_egg(sc, SD WINK_CLIP);   // fw 27: always the moving wink
                 else play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
                 if (tu.intro_min_s)
                     next_intro_us = esp_timer_get_time() +
@@ -1097,12 +1098,9 @@ static void frame_task(void *arg)
         ESP_LOGI(TAG, "showing %s%s: \"%s\"", cur.key, cur.rest ? " (rest)" : "", cur.caption);
         bool in_preview = preview_secs && want == &preview_scene;
         if (in_preview ? preview_intro : !skip_intro) {
-            tuning_t tw;
-            tuning_get(&tw);
-            if (!in_preview && tw.ambient_on && tw.egg_clip[0] &&
-                (tw.intro_wink || ((morning_change || boot_intro) && tw.morning_wink))) {
+            if (exists(SD WINK_CLIP)) {          // fw 27: every intro is the wink, no settings needed
                 ESP_LOGI(TAG, "%s intro: the wink", boot_intro ? "startup" : "morning");
-                play_egg(&cur, tw.egg_clip);     // falls back to nothing if the clip is missing
+                play_egg(&cur, SD WINK_CLIP);
             } else {
                 play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
             }
