@@ -55,11 +55,11 @@
   },
   "easter_egg": {
     "enabled": true,
-    "max_cm": 40,
+    "max_cm": 60,
     "jitter_cm": 30,
-    "still_max": 15000,
+    "still_max": 1000000,
     "hold_s": 30,
-    "every_h": 24,
+    "every_h": 1,
     "clip": "intros/device/tz_egg.lpv"
   },
   "change_at_once": {
