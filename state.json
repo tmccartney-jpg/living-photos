@@ -50,7 +50,7 @@
     "intro_max": 180,
     "intro_s": 6,
     "dark_until_arrival": true,
-    "glow_ms": 4000,
+    "glow_ms": 0,
     "glow": 110
   },
   "easter_egg": {
