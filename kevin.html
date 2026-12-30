@@ -24,16 +24,23 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.9); }
   .tag { position: fixed; right: 10px; bottom: 8px; color: #555; font: 11px system-ui, sans-serif; opacity: 0; transition: opacity .4s; }
   body.showtag .tag { opacity: 1; }
+  /* glow preview: the frame washes the picture toward white (caption stays on top) */
+  .glow { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .gbtn { position: fixed; left: 10px; bottom: 8px; padding: 6px 12px; border: 1px solid #444; border-radius: 6px;
+    background: #111; color: #aaa; font: 13px system-ui, sans-serif; cursor: pointer; opacity: .35; }
+  .gbtn:hover { opacity: 1; }
 </style>
 </head>
 <body>
   <div class="screen">
     <video id="vid" muted playsinline loop preload="auto"></video>
     <img id="still" alt="" style="display:none">
+    <div class="glow" id="glow"></div>
     <div class="caption" id="cap"></div>
     <div class="ep" id="ep"></div>
   </div>
   <div class="tag" id="tag"></div>
+  <button class="gbtn" id="gbtn" title="Preview the glow + burst (key G)">Glow preview</button>
 <script>
 // Shows what Kevin's frame shows right now: today's scene from rotation.json (yesterday's until
 // change_at), still while state.json scene_motion is off, looping (as if the room is empty) once it's on.
@@ -41,7 +48,7 @@
   const $ = id => document.getElementById(id);
   const vid = $('vid'), still = $('still');
   const bust = u => u + '?t=' + Date.now();
-  let shownKey = null, shownMotion = null;
+  let shownKey = null, shownMotion = null, st = {}, demo = false;
 
   function nowNY() {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York',
@@ -80,11 +87,13 @@
 
   async function refresh() {
     try {
-      const [rot, st] = await Promise.all([
+      const [rot, stj] = await Promise.all([
         fetch(bust('rotation.json')).then(r => r.json()),
         fetch(bust('state.json')).then(r => r.ok ? r.json() : {}).catch(() => ({}))
       ]);
+      st = stj;
       const s = pick(rot), motion = !!st.scene_motion;
+      if (demo) return;
       if (s && (s.key !== shownKey || motion !== shownMotion)) { shownKey = s.key; shownMotion = motion; show(s, motion); }
     } catch (e) { $('tag').textContent = 'Could not load today\'s scene'; document.body.classList.add('showtag'); }
   }
@@ -94,6 +103,32 @@
     document.body.classList.add('showtag');
     setTimeout(() => document.body.classList.remove('showtag'), 3000);
   });
+
+  // Glow preview: what Kevin sees while he's sitting there. The scene is frozen, the picture glows
+  // (rise 1/4, hold 1/4, fade 1/2 of ambient.glow_ms, peak ambient.glow/255), the motion starts
+  // 1 s in and plays once, then it freezes again. Same numbers as the frame's state.json.
+  function glowDemo(ev) {
+    if (ev) ev.stopPropagation();
+    if (demo) return;
+    demo = true;
+    const a = st.ambient || {}, ms = a.glow_ms || 4000, peak = (a.glow ?? 110) / 255;
+    vid.pause(); vid.currentTime = 0;
+    $('glow').animate([{ opacity: 0 }, { opacity: peak, offset: .25 }, { opacity: peak, offset: .5 }, { opacity: 0 }],
+                      { duration: ms, easing: 'ease-in-out' });
+    const done = () => setTimeout(() => {
+      demo = false;
+      if (st.scene_motion && vid.getAttribute('src')) { vid.loop = true; vid.play().catch(() => {}); }
+    }, 3000);
+    if (vid.getAttribute('src')) {
+      setTimeout(() => {
+        vid.loop = false; vid.currentTime = 0;
+        vid.onended = () => { vid.pause(); done(); };
+        vid.play().catch(() => {});
+      }, 1000);
+    } else setTimeout(done, ms);
+  }
+  $('gbtn').addEventListener('click', glowDemo);
+  document.addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') glowDemo(); });
 
   refresh();
   setInterval(refresh, 60000);     // picks up the 9:30 change and GitHub updates on its own
