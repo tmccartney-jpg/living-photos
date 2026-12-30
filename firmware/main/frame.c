@@ -442,6 +442,7 @@ static volatile bool holding;         // waiting for the arrival (status line sh
 static volatile bool burst_on_start;  // play one burst as soon as the released scene is up
 static volatile bool skip_intro;      // fw 19: the morning change skips the intro ...
 static volatile bool morning_change;  // fw 24: the next scene change is the morning arrival
+static bool boot_intro = true;        // fw 25: the first intro after power-up is the wink too
 static volatile bool settle_intro;    // ... and plays it once someone has settled in
 static volatile uint32_t bursts_n;
 uint32_t frame_bursts(void) { return bursts_n; }
@@ -1092,8 +1093,8 @@ static void frame_task(void *arg)
         if (in_preview ? preview_intro : !skip_intro) {
             tuning_t tw;
             tuning_get(&tw);
-            if (!in_preview && morning_change && tw.ambient_on && tw.morning_wink && tw.egg_clip[0]) {
-                ESP_LOGI(TAG, "morning intro: the wink");
+            if (!in_preview && (morning_change || boot_intro) && tw.ambient_on && tw.morning_wink && tw.egg_clip[0]) {
+                ESP_LOGI(TAG, "%s intro: the wink", boot_intro ? "startup" : "morning");
                 play_egg(&cur, tw.egg_clip);     // falls back to nothing if the clip is missing
             } else {
                 play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
@@ -1102,6 +1103,7 @@ static void frame_task(void *arg)
         }
         skip_intro = false;
         morning_change = false;
+        boot_intro = false;
         if (in_preview) {
             preview_intro = false;
             preview_scene_us = esp_timer_get_time();
