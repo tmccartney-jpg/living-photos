@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_004",
+    "id": "twz_004",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/diner_booth_coffee_steaming_004.mp4",
+    "still": "twilight-zone/stills/diner_booth_coffee_steaming_004.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_004.lpv",
+      "still": "twilight-zone/device/twz_004.jpg"
+    },
+    "caption": "Somebody's always watching. Nobody's ever here.",
+    "caption_index": 2,
+    "episode_tag": "where_is_everybody",
+    "episode": {
+      "title": "Where Is Everybody?",
+      "season": 1,
+      "number": 1,
+      "year": 1959
+    },
+    "special": null
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_014",
     "id": "twz_014",
     "theme": "twilight-zone",
@@ -25,36 +55,6 @@
     },
     "special": null
   },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_002",
-    "id": "twz_002",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/cornfield_farmhouse_002.mp4",
-    "still": "twilight-zone/stills/cornfield_farmhouse_002.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_002.lpv",
-      "still": "twilight-zone/device/twz_002.jpg"
-    },
-    "caption": "No one goes past the end of the road anymore.",
-    "caption_index": 2,
-    "episode_tag": "its_a_good_life",
-    "episode": {
-      "title": "It's a Good Life",
-      "season": 3,
-      "number": 8,
-      "year": 1961
-    },
-    "special": null
-  },
   "crossfade": {
     "active": false,
     "start": null,
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_004",
       "twilight-zone/twz_021",
       "twilight-zone/twz_028",
       "twilight-zone/twz_017",
@@ -80,6 +79,7 @@
       "twilight-zone/twz_007",
       "twilight-zone/twz_027",
       "twilight-zone/twz_019",
+      "twilight-zone/twz_030",
       "twilight-zone/twz_023",
       "twilight-zone/twz_003",
       "twilight-zone/twz_018",
@@ -89,15 +89,10 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_014"
+    "twilight-zone": "twilight-zone/twz_004"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-10-31",
-      "key": "twilight-zone/twz_sp04",
-      "caption_index": 0
-    },
     {
       "date": "2026-11-01",
       "key": "twilight-zone/twz_025",
@@ -391,6 +386,11 @@
     {
       "date": "2026-12-29",
       "key": "twilight-zone/twz_014",
+      "caption_index": 2
+    },
+    {
+      "date": "2026-12-30",
+      "key": "twilight-zone/twz_004",
       "caption_index": 2
     }
   ]
