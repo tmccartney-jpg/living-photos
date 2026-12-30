@@ -56,7 +56,7 @@
     "glow": 110
   },
   "easter_egg": {
-    "enabled": true,
+    "enabled": false,
     "max_cm": 60,
     "jitter_cm": 30,
     "still_max": 1000000,
