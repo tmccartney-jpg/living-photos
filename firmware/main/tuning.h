@@ -123,6 +123,7 @@ void tuning_morning_hold(bool on);    // fw 21: frame says the day's scene is wa
 
 void tuning_start(void);              // after sdcard_start()
 void tuning_get(tuning_t *out);
+bool tuning_ready(void);              // fw 26: settings loaded since boot
 void egg_get_status(egg_status_t *out);
 // Frame: true once when the egg has just fired (within 2 s); copies the clip path.
 bool egg_take(char *clip, size_t len);

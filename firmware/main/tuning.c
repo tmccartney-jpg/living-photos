@@ -44,6 +44,8 @@ bool quiet_dark(void) { return dark; }
 static volatile bool qdark, morning_hold;   // fw 21
 bool quiet_hours_dark(void) { return qdark; }
 void tuning_morning_hold(bool on) { morning_hold = on; }
+static volatile bool loaded_once;      // fw 26: state.json read at least once since boot
+bool tuning_ready(void) { return loaded_once; }
 
 static void backlight(bool on)
 {
@@ -277,7 +279,7 @@ static void tuning_task(void *arg)
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(200));
         int64_t now = esp_timer_get_time();
-        if (now - last_load >= 30000000) { last_load = now; load(); }
+        if (now - last_load >= 30000000) { last_load = now; load(); loaded_once = true; }
 
         tuning_t t;
         tuning_get(&t);

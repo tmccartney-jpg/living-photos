@@ -1072,6 +1072,11 @@ static void frame_task(void *arg)
         sdcard_get(&sd);
     } while (!sd.done);
     if (!sd.mounted) set_status("No SD card", "Insert the card and restart");
+    // fw 26: wait (up to 10 s) for state.json, so the startup intro follows the settings (the wink)
+    for (int i = 0; sd.mounted && !tuning_ready() && i < 50; i++) {
+        hb_us = esp_timer_get_time();
+        vTaskDelay(pdMS_TO_TICKS(200));
+    }
 
     char l2[96];
     while (1) {
