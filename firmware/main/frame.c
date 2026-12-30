@@ -441,6 +441,7 @@ static char released_date[12];        // rotation date whose scene an arrival ha
 static volatile bool holding;         // waiting for the arrival (status line shows "wait")
 static volatile bool burst_on_start;  // play one burst as soon as the released scene is up
 static volatile bool skip_intro;      // fw 19: the morning change skips the intro ...
+static volatile bool morning_change;  // fw 24: the next scene change is the morning arrival
 static volatile bool settle_intro;    // ... and plays it once someone has settled in
 static volatile uint32_t bursts_n;
 uint32_t frame_bursts(void) { return bursts_n; }
@@ -489,6 +490,7 @@ static const scene_t *pick(bool *before_change)
             if (close && tn - settle_since >= (int64_t)tu.intro_settle_s * 1000000) {
                 snprintf(released_date, sizeof(released_date), "%s", rot.date);
                 burst_on_start = true;
+                morning_change = true;
                 holding = false;
                 settle_since = 0;
                 ESP_LOGI(TAG, "settled within %d cm: intro, then today's scene (%s)", tu.arrival_cm, rot.today.key);
@@ -1087,8 +1089,19 @@ static void frame_task(void *arg)
         scene_t cur = *want;     // copy: rotation may be reloaded while playing
         ESP_LOGI(TAG, "showing %s%s: \"%s\"", cur.key, cur.rest ? " (rest)" : "", cur.caption);
         bool in_preview = preview_secs && want == &preview_scene;
-        if (in_preview ? preview_intro : !skip_intro) { play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO); intros_n++; }
+        if (in_preview ? preview_intro : !skip_intro) {
+            tuning_t tw;
+            tuning_get(&tw);
+            if (!in_preview && morning_change && tw.ambient_on && tw.morning_wink && tw.egg_clip[0]) {
+                ESP_LOGI(TAG, "morning intro: the wink");
+                play_egg(&cur, tw.egg_clip);     // falls back to nothing if the clip is missing
+            } else {
+                play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
+            }
+            intros_n++;
+        }
         skip_intro = false;
+        morning_change = false;
         if (in_preview) {
             preview_intro = false;
             preview_scene_us = esp_timer_get_time();

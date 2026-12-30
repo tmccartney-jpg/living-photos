@@ -179,6 +179,7 @@ static void load(void)
         t.glow_peak = jint(am, "glow", 110);
         if (t.glow_peak < 0) t.glow_peak = 0;
         if (t.glow_peak > 255) t.glow_peak = 255;
+        t.morning_wink = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(am, "morning_wink"));
         t.dark_until_arrival = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(am, "dark_until_arrival"));
         t.arrival_cm = jint(am, "arrival_cm", 45);
         if (t.arrival_cm < 20) t.arrival_cm = 20;
