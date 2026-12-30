@@ -925,7 +925,8 @@ static void play_scene(const scene_t *sc)
                 ESP_LOGI(TAG, "intro: %s", settled ? "settled in" : "random");
                 settle_intro = false;
                 intros_n++;
-                play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
+                if (tu.intro_wink && tu.egg_clip[0]) play_egg(sc, tu.egg_clip);   // fw 25: moving intro
+                else play_intro(rot.ok ? rot.intro : SD DEFAULT_INTRO);
                 if (tu.intro_min_s)
                     next_intro_us = esp_timer_get_time() +
                                     ((int64_t)tu.intro_min_s + (ispan ? esp_random() % (ispan + 1) : 0)) * 1000000;
@@ -1093,7 +1094,8 @@ static void frame_task(void *arg)
         if (in_preview ? preview_intro : !skip_intro) {
             tuning_t tw;
             tuning_get(&tw);
-            if (!in_preview && (morning_change || boot_intro) && tw.ambient_on && tw.morning_wink && tw.egg_clip[0]) {
+            if (!in_preview && tw.ambient_on && tw.egg_clip[0] &&
+                (tw.intro_wink || ((morning_change || boot_intro) && tw.morning_wink))) {
                 ESP_LOGI(TAG, "%s intro: the wink", boot_intro ? "startup" : "morning");
                 play_egg(&cur, tw.egg_clip);     // falls back to nothing if the clip is missing
             } else {

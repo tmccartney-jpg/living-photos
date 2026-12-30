@@ -38,6 +38,7 @@
 //     "intro_s": 6,                 (fw 19) how long the intro shows (default 4)
 //     "glow_ms": 4000,              (fw 23) before each burst the picture glows brighter (washes toward
 //     "glow": 110,                  white, peak 0-255) for glow_ms, the motion starting 1 s in (0 = off)
+//     "intro_wink": true,           (fw 25) every intro (startup, morning, daytime) plays the wink clip
 //     "morning_wink": true,         (fw 24) the morning intro plays the wink clip (easter_egg.clip) instead of the still
 //     "dark_until_arrival": true    (fw 21) while the day's new scene waits for someone, the screen
 //                                   is dark; it lights with the intro when they come within arrival_cm
@@ -80,6 +81,7 @@ typedef struct {
     uint32_t intro_settle_s, intro_min_s, intro_max_s, intro_ms;   // fw 19
     bool dark_until_arrival;          // fw 21
     bool morning_wink;                // fw 24: the morning intro (first arrival, also after a restart) is the wink clip
+    bool intro_wink;                  // fw 25: every intro is the wink clip
     uint32_t glow_ms; int glow_peak;  // fw 23
 
     bool egg_enabled;
