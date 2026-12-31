@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_sp01",
+    "id": "twz_sp01",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/sp01_new_year_pingpong.mp4",
+    "still": "twilight-zone/stills/sp01_new_year.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_sp01.lpv",
+      "still": "twilight-zone/device/twz_sp01.jpg"
+    },
+    "caption": "The clock strikes midnight. A new year begins in the Twilight Zone.",
+    "caption_index": 0,
+    "episode_tag": "ninety_years_without_slumbering",
+    "episode": {
+      "title": "Ninety Years Without Slumbering",
+      "season": 5,
+      "number": 16,
+      "year": 1963
+    },
+    "special": "New Year's Day"
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_004",
     "id": "twz_004",
     "theme": "twilight-zone",
@@ -22,36 +52,6 @@
       "season": 1,
       "number": 1,
       "year": 1959
-    },
-    "special": null
-  },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_014",
-    "id": "twz_014",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/14_department_store_v2_turn.mp4",
-    "still": "twilight-zone/stills/14_department_store_v2.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_014.lpv",
-      "still": "twilight-zone/device/twz_014.jpg"
-    },
-    "caption": "Every mannequin gets one month outside. Marsha overstayed.",
-    "caption_index": 2,
-    "episode_tag": "the_after_hours",
-    "episode": {
-      "title": "The After Hours",
-      "season": 1,
-      "number": 34,
-      "year": 1960
     },
     "special": null
   },
@@ -93,11 +93,6 @@
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-11-01",
-      "key": "twilight-zone/twz_025",
-      "caption_index": 0
-    },
     {
       "date": "2026-11-02",
       "key": "twilight-zone/twz_003",
@@ -392,6 +387,11 @@
       "date": "2026-12-30",
       "key": "twilight-zone/twz_004",
       "caption_index": 2
+    },
+    {
+      "date": "2026-12-31",
+      "key": "twilight-zone/twz_sp01",
+      "caption_index": 0
     }
   ]
 }
