@@ -1,8 +1,38 @@
 {
   "schema_version": 1,
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "timezone": "America/New_York",
   "scene": {
+    "key": "twilight-zone/twz_sp01",
+    "id": "twz_sp01",
+    "theme": "twilight-zone",
+    "video": "twilight-zone/videos/sp01_new_year_pingpong.mp4",
+    "still": "twilight-zone/stills/sp01_new_year.jpg",
+    "presence": "freeze",
+    "motion": "loop",
+    "device": {
+      "clip": "twilight-zone/device/twz_sp01.lpv",
+      "still": "twilight-zone/device/twz_sp01.jpg"
+    },
+    "caption": "Another year, wound and ticking. Don't let it run down.",
+    "caption_index": 1,
+    "episode_tag": "ninety_years_without_slumbering",
+    "episode": {
+      "title": "Ninety Years Without Slumbering",
+      "season": 5,
+      "number": 16,
+      "year": 1963
+    },
+    "special": "New Year's Day"
+  },
+  "intro": {
+    "theme": "twilight-zone",
+    "file": "intros/tz_intro.png",
+    "motion": false,
+    "device": "intros/device/tz_intro.jpg"
+  },
+  "change_at": "06:00",
+  "previous_scene": {
     "key": "twilight-zone/twz_sp01",
     "id": "twz_sp01",
     "theme": "twilight-zone",
@@ -24,36 +54,6 @@
       "year": 1963
     },
     "special": "New Year's Day"
-  },
-  "intro": {
-    "theme": "twilight-zone",
-    "file": "intros/tz_intro.png",
-    "motion": false,
-    "device": "intros/device/tz_intro.jpg"
-  },
-  "change_at": "06:00",
-  "previous_scene": {
-    "key": "twilight-zone/twz_004",
-    "id": "twz_004",
-    "theme": "twilight-zone",
-    "video": "twilight-zone/videos/diner_booth_coffee_steaming_004.mp4",
-    "still": "twilight-zone/stills/diner_booth_coffee_steaming_004.jpg",
-    "presence": "freeze",
-    "motion": "loop",
-    "device": {
-      "clip": "twilight-zone/device/twz_004.lpv",
-      "still": "twilight-zone/device/twz_004.jpg"
-    },
-    "caption": "Somebody's always watching. Nobody's ever here.",
-    "caption_index": 2,
-    "episode_tag": "where_is_everybody",
-    "episode": {
-      "title": "Where Is Everybody?",
-      "season": 1,
-      "number": 1,
-      "year": 1959
-    },
-    "special": null
   },
   "crossfade": {
     "active": false,
@@ -93,11 +93,6 @@
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-11-02",
-      "key": "twilight-zone/twz_003",
-      "caption_index": 0
-    },
     {
       "date": "2026-11-03",
       "key": "twilight-zone/twz_001",
@@ -392,6 +387,11 @@
       "date": "2026-12-31",
       "key": "twilight-zone/twz_sp01",
       "caption_index": 0
+    },
+    {
+      "date": "2027-01-01",
+      "key": "twilight-zone/twz_sp01",
+      "caption_index": 1
     }
   ]
 }
