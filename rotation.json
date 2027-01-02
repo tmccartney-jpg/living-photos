@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "timezone": "America/New_York",
   "scene": {
-    "key": "twilight-zone/twz_sp01",
-    "id": "twz_sp01",
+    "key": "twilight-zone/twz_021",
+    "id": "twz_021",
     "theme": "twilight-zone",
-    "video": "twilight-zone/videos/sp01_new_year_pingpong.mp4",
-    "still": "twilight-zone/stills/sp01_new_year.jpg",
+    "video": "twilight-zone/videos/21_airplane_wing_v2_loop.mp4",
+    "still": "twilight-zone/stills/airplane_wing_in_the_storm_021.jpg",
     "presence": "freeze",
     "motion": "loop",
     "device": {
-      "clip": "twilight-zone/device/twz_sp01.lpv",
-      "still": "twilight-zone/device/twz_sp01.jpg"
+      "clip": "twilight-zone/device/twz_021.lpv",
+      "still": "twilight-zone/device/twz_021.jpg"
     },
-    "caption": "Another year, wound and ticking. Don't let it run down.",
-    "caption_index": 1,
-    "episode_tag": "ninety_years_without_slumbering",
+    "caption": "Close the curtain, Mr. Wilson. It's still out there.",
+    "caption_index": 2,
+    "episode_tag": "nightmare_at_20_000_feet",
     "episode": {
-      "title": "Ninety Years Without Slumbering",
+      "title": "Nightmare at 20,000 Feet",
       "season": 5,
-      "number": 16,
+      "number": 3,
       "year": 1963
     },
-    "special": "New Year's Day"
+    "special": null
   },
   "intro": {
     "theme": "twilight-zone",
@@ -44,8 +44,8 @@
       "clip": "twilight-zone/device/twz_sp01.lpv",
       "still": "twilight-zone/device/twz_sp01.jpg"
     },
-    "caption": "The clock strikes midnight. A new year begins in the Twilight Zone.",
-    "caption_index": 0,
+    "caption": "Another year, wound and ticking. Don't let it run down.",
+    "caption_index": 1,
     "episode_tag": "ninety_years_without_slumbering",
     "episode": {
       "title": "Ninety Years Without Slumbering",
@@ -72,7 +72,6 @@
   },
   "orders": {
     "twilight-zone": [
-      "twilight-zone/twz_021",
       "twilight-zone/twz_028",
       "twilight-zone/twz_017",
       "twilight-zone/twz_025",
@@ -82,6 +81,7 @@
       "twilight-zone/twz_030",
       "twilight-zone/twz_023",
       "twilight-zone/twz_003",
+      "twilight-zone/twz_020",
       "twilight-zone/twz_018",
       "twilight-zone/twz_016",
       "twilight-zone/twz_005",
@@ -89,15 +89,10 @@
     ]
   },
   "last_by_theme": {
-    "twilight-zone": "twilight-zone/twz_004"
+    "twilight-zone": "twilight-zone/twz_021"
   },
   "spread": {},
   "history": [
-    {
-      "date": "2026-11-03",
-      "key": "twilight-zone/twz_001",
-      "caption_index": 0
-    },
     {
       "date": "2026-11-04",
       "key": "twilight-zone/twz_006",
@@ -392,6 +387,11 @@
       "date": "2027-01-01",
       "key": "twilight-zone/twz_sp01",
       "caption_index": 1
+    },
+    {
+      "date": "2027-01-02",
+      "key": "twilight-zone/twz_021",
+      "caption_index": 2
     }
   ]
 }
